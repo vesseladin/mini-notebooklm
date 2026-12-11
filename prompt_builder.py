@@ -11,7 +11,7 @@ TASK: Answer the user's question for {audience}. Produce {artifact}.
 RULES:
 1. Use only facts that appear in the source sections below. Do not use outside knowledge.
 2. If the sections do not contain enough information, set "answerable" to false and say what is missing in "not_covered". Do not guess.
-3. Every claim must be backed by a citation: the section id and a short exact quote copied word for word from that section.
+3. Every claim must be backed by a citation: the section id and a short exact quote copied word for word from that section. A quote is ONE sentence or ONE list item from ONE section, copied exactly: never reword it, never shorten it in the middle, never join two sentences or two sections into one quote. To support two facts, give two quotes.
 4. Keep the answer under 120 words, in plain language.
 
 OUTPUT FORMAT: return one JSON object and nothing else:

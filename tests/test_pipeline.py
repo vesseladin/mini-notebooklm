@@ -86,7 +86,7 @@ class RetrievalTests(unittest.TestCase):
         self.assertEqual(tokenize("class"), ["class"])
 
     def test_suitcase_question_finds_luggage_delivery_section(self):
-        guide = ROOT / "data" / "lantern_bay_guest_guide.md"
+        guide = ROOT / "data" / "lovebyte_guest_guide.md"
         text = load_source(guide)
         sections = split_sections(text)
         question = "I've checked my suitcase at the terminal. Will it be in my cabin at 1pm?"
@@ -98,13 +98,64 @@ class RetrievalTests(unittest.TestCase):
         self.assertEqual(sel.sections, [])
 
 
+class QuoteMarkdownTests(unittest.TestCase):
+    def setUp(self):
+        from source_loader import Section
+        self.sections = [Section("S01", "Food", "**Beanline Coffee Bar (Deck 4)** opens at 10:00 a.m. on boarding day.")]
+
+    def _reply(self, quote):
+        return ('{"answerable": true, "answer": "x", "citations": '
+                f'[{{"section_id": "S01", "quote": "{quote}"}}], "not_covered": ""}}')
+
+    def test_quote_without_bold_marks_is_accepted(self):
+        data = parse_and_validate(self._reply("Beanline Coffee Bar (Deck 4) opens at 10:00 a.m."), self.sections)
+        self.assertTrue(data["answerable"])
+
+    def test_invented_quote_is_still_rejected(self):
+        with self.assertRaises(OutputFormatError):
+            parse_and_validate(self._reply("Beanline Coffee Bar closes at 6:00 p.m."), self.sections)
+
+    def test_quote_that_flattens_a_bullet_list_is_accepted(self):
+        from source_loader import Section
+        text = "Bring these with you:\n\n- Your passport, and any visa.\n- Your boarding pass.\n\n1. Hand your bags to a porter.\n2. Collect a receipt."
+        sections = [Section("S01", "T", text)]
+        for quote in ("Bring these with you: Your passport, and any visa. Your boarding pass.",
+                      "Hand your bags to a porter. Collect a receipt."):
+            self.assertTrue(parse_and_validate(self._reply(quote), sections)["answerable"])
+
+    def test_flattened_list_with_an_invented_item_is_rejected(self):
+        from source_loader import Section
+        sections = [Section("S01", "T", "Bring these with you:\n\n- Your passport.\n- Your boarding pass.")]
+        with self.assertRaises(OutputFormatError):
+            parse_and_validate(self._reply("Bring these with you: Your passport. Your vaccination card."), sections)
+
+    def test_quote_ending_with_a_period_mid_sentence_is_accepted(self):
+        from source_loader import Section
+        sections = [Section("S01", "T", "It opens at 11:30 a.m. on boarding day and is included in your fare.")]
+        self.assertTrue(parse_and_validate(self._reply("opens at 11:30 a.m. on boarding day."), sections)["answerable"])
+
+    def test_ellipsis_joins_real_parts_in_order(self):
+        quote = "Beanline Coffee Bar (Deck 4)... opens at 10:00 a.m. on boarding day."
+        self.assertTrue(parse_and_validate(self._reply(quote), self.sections)["answerable"])
+
+    def test_ellipsis_with_wrong_order_or_invented_part_is_rejected(self):
+        for quote in ("opens at 10:00 a.m. on boarding day... Beanline Coffee Bar (Deck 4)",
+                      "Beanline Coffee Bar (Deck 4)... closes at 6:00 p.m. today"):
+            with self.assertRaises(OutputFormatError):
+                parse_and_validate(self._reply(quote), self.sections)
+
+    def test_ellipsis_with_tiny_part_is_rejected(self):
+        with self.assertRaises(OutputFormatError):
+            parse_and_validate(self._reply("Beanline... a.m."), self.sections)
+
+
 class RetrievalCheckScriptTests(unittest.TestCase):
     def setUp(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location("check_retrieval", ROOT / "eval" / "check_retrieval.py")
         self.mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.mod)
-        self.sections = split_sections(load_source(ROOT / "data" / "lantern_bay_guest_guide.md"))
+        self.sections = split_sections(load_source(ROOT / "data" / "lovebyte_guest_guide.md"))
 
     def test_statuses(self):
         cases = [
@@ -178,6 +229,44 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaises(OutputFormatError) as ctx:
             self._run("question", llm_client.call_mock_bad_format)
         self.assertIn("[output format mismatch]", friendly_error(ctx.exception))
+
+    def test_one_retry_recovers_from_an_invented_quote(self):
+        import json
+        calls = []
+
+        def flaky(messages):
+            calls.append(messages)
+            if len(calls) == 1:
+                return json.dumps({"answerable": True, "answer": "x", "not_covered": "",
+                                   "citations": [{"section_id": "S01", "quote": "words that are not in the source"}]})
+            return llm_client.call_mock(calls[0])
+
+        result, _, path = self._run("How many vacation days do I get?", flaky)
+        self.assertEqual(len(calls), 2)
+        self.assertIn("rejected", calls[1][-1]["content"])
+        self.assertTrue(path.exists())
+
+    def test_two_bad_replies_still_raise_after_exactly_one_retry(self):
+        calls = []
+
+        def always_bad(messages):
+            calls.append(messages)
+            return llm_client.call_mock_bad_format(messages)
+
+        with self.assertRaises(OutputFormatError):
+            self._run("question", always_bad)
+        self.assertEqual(len(calls), 2)
+
+    def test_llm_failure_is_not_retried(self):
+        calls = []
+
+        def down(messages):
+            calls.append(messages)
+            return llm_client.call_mock_failure(messages)
+
+        with self.assertRaises(LLMCallError):
+            self._run("question", down)
+        self.assertEqual(len(calls), 1)
 
 
 if __name__ == "__main__":

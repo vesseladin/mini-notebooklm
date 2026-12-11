@@ -1,12 +1,13 @@
 # Retrieval test cases. Columns: id,question,expected,note
 # expected: section ids (S08) or heading numbers (7) separated by |. NONE = the guide has no answer.
 # See eval/check_retrieval.py for details. Add Alex's questions below.
-id,question,expected,note
-luggage-1pm,I've checked my suitcase at the terminal. Will it be in my cabin at 1pm?,7|11,Demo question 1 (interpretation)
-food-boarding,I'm hungry! Where can I get something to eat and when do those places open?,12,Demo question 2 (facts)
-pool-grill-close,What time does the Pool Grill close on boarding day?,12|11,Demo question 3 (trap): the answer is not covered but the Pool Grill section must still be retrieved
-hair-dryer,Can I bring a hair dryer in my carry-on?,9,
-beer,Can I bring beer on board?,10,
-carry-on-size,How big can my carry-on bag be?,5,
-keycard-refund,How do I get a refund for a lost keycard?,15,KNOWN MISS: the question says keycard and the guide says Lantern Card
-smoking,Can I smoke on the balcony?,NONE,Not covered anywhere in the guide
+# Optional last column "answerable": no = the app should say "not covered" (used by run_batch.py only).
+id,question,expected,note,answerable
+luggage-1pm,I've checked my suitcase at the terminal. Will it be in my cabin at 1pm?,7|11,Demo question 1 (interpretation),
+food-boarding,I'm hungry! Where can I get something to eat and when do those places open?,12,Demo question 2 (facts),
+pool-grill-close,What time does the Pool Grill close on boarding day?,12|11,Demo question 3 (trap): the answer is not covered but the Pool Grill section must still be retrieved,no
+hair-dryer,Can I bring a hair dryer in my carry-on?,9,,
+beer,Can I bring beer on board?,10,,
+carry-on-size,How big can my carry-on bag be?,5,,
+keycard-refund,How do I get a refund for a lost keycard?,15,KNOWN MISS: the question says keycard and the guide says LoveByte Card,
+smoking,Can I smoke on the balcony?,NONE,Not covered anywhere in the guide,

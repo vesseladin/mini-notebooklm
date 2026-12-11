@@ -1,14 +1,14 @@
-# Lantern Bay Cruises: Guest Guide for First-Time Passengers
+# LoveByte Cruises: Guest Guide for First-Time Passengers
 
 ## 1. Welcome aboard
 
-Welcome to Lantern Bay Cruises. This guide is for guests who have never cruised before, or who have not cruised with us. It covers the practical side of your first sailing: what to bring, how to get on the ship, where to eat on the first day, and how the week works once you are on board.
+Welcome to LoveByte Cruises. This guide is for guests who have never cruised before, or who have not cruised with us. It covers the practical side of your first sailing: what to bring, how to get on the ship, where to eat on the first day, and how the week works once you are on board.
 
-Lantern Bay Cruises operates one ship, the Lantern Star, which carries up to 1,800 guests and sails seven-night itineraries from Harbor Terminal. Boarding day is always a Saturday. The ship sails at 5:00 p.m. and returns the following Saturday morning.
+LoveByte Cruises operates one ship, the MS LoveByte, which carries up to 1,800 guests and sails seven-night itineraries from Harbor Terminal. Boarding day is always a Saturday. The ship sails at 5:00 p.m. and returns the following Saturday morning.
 
 Everything in this guide applies to boarding day and the week that follows. If a rule is different on a specific sailing, your booking confirmation will say so, and the confirmation takes priority over this guide.
 
-Two things to remember before you read on. First, almost every problem on boarding day comes from arriving at the wrong time or packing the wrong things in the wrong bag. Second, you can ask any crew member in a blue Lantern Bay jacket for help at any point. Nobody minds the question.
+Two things to remember before you read on. First, almost every problem on boarding day comes from arriving at the wrong time or packing the wrong things in the wrong bag. Second, you can ask any crew member in a blue LoveByte jacket for help at any point. Nobody minds the question.
 
 ## 2. Documents you need
 
@@ -27,7 +27,7 @@ If your passport is lost or expired on the day you travel, we cannot let you boa
 
 ## 3. Online check-in
 
-Online check-in opens 60 days before your sailing date and closes 24 hours before the ship sails. You complete it on our website or in the Lantern Bay app. You will enter your passport details, add emergency contact information, upload a photo, and choose how to pay for onboard purchases.
+Online check-in opens 60 days before your sailing date and closes 24 hours before the ship sails. You complete it on our website or in the LoveByte app. You will enter your passport details, add emergency contact information, upload a photo, and choose how to pay for onboard purchases.
 
 When you finish, you receive your boarding pass. It shows your arrival window, which is a half-hour slot between 11:00 a.m. and 2:00 p.m. Arrival windows spread guests out through the day so that nobody waits in a long line. Please arrive inside your window. If you arrive earlier, you may be asked to wait outside the terminal until your slot begins.
 
@@ -45,7 +45,7 @@ When you arrive, follow these steps in order:
 2. Enter the terminal and go through the security checkpoint with your carry-on bag, much like at an airport.
 3. Go to the check-in desk with your passport and boarding pass.
 4. Have your photo taken. This is used to verify your identity every time you board the ship.
-5. Receive your Lantern Card at the gangway and walk on board.
+5. Receive your LoveByte Card at the gangway and walk on board.
 
 Boarding opens at 11:00 a.m. Most guests are on board within 40 minutes of arriving. If you arrive early and your window has not started, there are seats and restrooms in the terminal waiting area. Light refreshments are for sale at the terminal café, but nothing is included in your fare until you are on the ship.
 
@@ -99,7 +99,7 @@ Bags that you carry on board yourself can go to your cabin once the cabin is rea
 
 Cabins are cleaned and prepared between the morning disembarkation and the afternoon arrival of new guests. The crew announces when they are ready, normally at 1:30 p.m., and guests may go to their cabins from that moment.
 
-Please do not try to enter a cabin before the announcement. The cabin door will not open with your Lantern Card until the cleaning team has finished and released the room.
+Please do not try to enter a cabin before the announcement. The cabin door will not open with your LoveByte Card until the cleaning team has finished and released the room.
 
 Until then, you can eat, swim, explore, or sit on deck. Public areas on Decks 4, 5, 9, 10, and 11 are open from the moment you board.
 
@@ -109,11 +109,11 @@ Cabin stewards clean each cabin every morning and prepare the bed in the evening
 
 ## 9. What you must leave at home
 
-For everyone's safety, some items are not allowed on board, either in carry-on or in checked bags. Security staff will remove these items at the terminal. They will be returned at the end of the cruise unless the item is illegal.
+For everyone's safety, some items are prohibited in both carry-on and checked luggage. If you have accidentally packed a prohibited item, security staff will remove it at the terminal. These items will be returned at the end of your cruise unless they are illegal. Restricted alcohol follows a separate collection and return procedure, explained in Section 10.
 
 Not allowed:
 
-- Clothes irons and clothes steamers. Each cabin has an iron available on request, and the laundry service is open daily.
+- Personal clothes irons and clothes steamers. Only ship-provided irons are permitted and are available on request. The laundry service is also open daily.
 - Kettles, toasters, coffee machines, and any other heating appliance.
 - Candles, incense, and anything that burns.
 - Drones, hoverboards, and e-scooters.
@@ -155,7 +155,7 @@ Here is a typical boarding day, so you know what to expect.
 - 3:00 p.m. to 6:30 p.m. Checked bags are delivered to cabin doors.
 - 3:30 p.m. All guests must be on board. The gangway closes at this time.
 - 4:00 p.m. Safety drill (muster).
-- 5:00 p.m. The Lantern Star sails.
+- 5:00 p.m. The MS LoveByte sails.
 - 5:30 p.m. The first dinner seating opens in the Grand Salon.
 
 If you arrive in your window, you will have time for lunch, a swim, and a look around before the safety drill. If you arrive at the end of the day, expect to go directly from check-in to the drill.
@@ -176,7 +176,7 @@ Some venues open later in the morning, so here is what to expect on boarding day
 
 **The Grand Salon (Deck 5)** is the main dining room. On boarding day it opens for dinner at 5:30 p.m. for the first seating. Your dining time is on the card in your cabin.
 
-Specialty drinks, such as cocktails, soda, and wine by the glass, are not included. They are charged to your Lantern Card at the bars. The Pool Bar opens at noon on boarding day.
+Specialty drinks, such as cocktails, soda, and wine by the glass, are not included. They are charged to your LoveByte Card at the bars. The Pool Bar opens at noon on boarding day.
 
 If you are hungry before 11:30 a.m., the Beanline Coffee Bar is the only venue serving food, and it sells pastries for 3 dollars. The lemonade and iced tea stations are free at any hour.
 
@@ -204,11 +204,11 @@ We cannot guarantee a completely allergen-free kitchen. We follow strict procedu
 
 If you need food at unusual times for health reasons, for example if you are diabetic and need regular meals, tell the head waiter. We can arrange early breakfasts and extra snacks.
 
-## 15. Your Lantern Card and onboard account
+## 15. Your LoveByte Card and onboard account
 
-You receive your Lantern Card at the gangway when you board. It is a plastic card with your name, cabin number, and photo. It acts as your cabin key, your boarding pass at every port, and your payment method on the ship.
+You receive your LoveByte Card at the gangway when you board. It is a plastic card with your name, cabin number, and photo. It acts as your cabin key, your boarding pass at every port, and your payment method on the ship.
 
-The ship is cashless. You will not need cash on board, except to tip crew members directly if you wish. All purchases are charged to your Lantern Card and settled to the card you registered at check-in. You can see your balance at any time in the app or on the cabin television.
+The ship is cashless. You will not need cash on board, except to tip crew members directly if you wish. All purchases are charged to your LoveByte Card and settled to the card you registered at check-in. You can see your balance at any time in the app or on the cabin television.
 
 Scan your card every time you leave or return to the ship. This tells the crew who is on board, which matters for safety.
 
@@ -232,7 +232,7 @@ The cabin telephone is free for calls to other cabins and to Guest Services. Dia
 
 On boarding day, every guest must attend the safety drill, known as the muster drill. It starts at 4:00 p.m. and lasts about 20 minutes. It happens before the ship sails, not after.
 
-When you hear seven short blasts followed by one long blast on the ship's horn, and an announcement in several languages, leave your cabin and go to your muster station. The station number is printed on your Lantern Card and on the back of your cabin door. You do not need to bring your life jacket to the drill. A crew member will show you how to use it in the cabin.
+When you hear seven short blasts followed by one long blast on the ship's horn, and an announcement in several languages, leave your cabin and go to your muster station. The station number is printed on your LoveByte Card and on the back of your cabin door. You do not need to bring your life jacket to the drill. A crew member will show you how to use it in the cabin.
 
 Crew members will take attendance and scan your card at the muster station. If you do not attend, a crew member will ask you to go to a make-up session before dinner, and you may be asked to repeat the full drill.
 
@@ -254,11 +254,11 @@ Guests who need a refrigerator for medicine can ask Guest Services. The refriger
 
 ## 19. Ports and going ashore
 
-On most days the Lantern Star visits a port. The Daily Planner, delivered to your cabin each evening, gives the port name, the arrival time, and the time you must be back on board.
+On most days the MS LoveByte visits a port. The Daily Planner, delivered to your cabin each evening, gives the port name, the arrival time, and the time you must be back on board.
 
 The all-aboard time is always at least 45 minutes before the ship's sailing time. This is printed on the Daily Planner, on the signs by the gangway, and on the cabin television. Be back on board by that time. The ship will not wait for individual guests.
 
-When you leave the ship, scan your Lantern Card at the gangway and take photo identification and a small amount of local currency. Carry a copy of your passport, and leave the original in the cabin safe, unless the local rules require you to carry it.
+When you leave the ship, scan your LoveByte Card at the gangway and take photo identification and a small amount of local currency. Carry a copy of your passport, and leave the original in the cabin safe, unless the local rules require you to carry it.
 
 Guests who miss the ship are responsible for traveling to the next port at their own expense. The crew will keep your belongings safe at Guest Services. This is the most costly mistake a guest can make, so set an alarm on your phone.
 
@@ -284,8 +284,8 @@ Guest Services is on Deck 5 and is open 24 hours a day. You can also dial 0 from
 
 Before you travel, contact Guest Care by email at the address on your booking confirmation. Guest Care answers questions about documents, dietary needs, accessibility, and changes to your booking. We try to reply to every message within one working day.
 
-The Lantern Bay app, available for phones and tablets, shows your boarding pass, the Daily Planner, restaurant menus, and your account balance. Its assistant, Pip, can answer questions about this guide, in your own words, at any time. Pip answers only from what is written here. When the guide does not cover a question, Pip says so and points you to Guest Services.
+The LoveByte app, available for phones and tablets, shows your boarding pass, the Daily Planner, restaurant menus, and your account balance. Its assistant, Pip, can answer questions about this guide, in your own words, at any time. Pip answers only from what is written here. When the guide does not cover a question, Pip says so and points you to Guest Services.
 
 Lost items found on board are held at Guest Services until the end of the cruise. After that, we keep them for 30 days at Harbor Terminal. We cannot ship items abroad.
 
-We hope your first cruise is a good one. Enjoy the sailing, and thank you for choosing Lantern Bay Cruises.
+We hope your first cruise is a good one. Enjoy the sailing, and thank you for choosing LoveByte Cruises.

@@ -16,7 +16,7 @@ from retriever import select_context
 from source_loader import SourceEmptyError, SourceError, SourceMissingError, inspect_source, load_source, split_sections
 
 TITLE = "Mini NotebookLM - one-source question answering"
-DEFAULT_SOURCE = "data/lantern_bay_guest_guide.md"
+DEFAULT_SOURCE = "data/lovebyte_guest_guide.md"
 
 DEMO_ERRORS = {
     "missing": {"source": "data/does_not_exist.md"},
@@ -27,7 +27,7 @@ DEMO_ERRORS = {
 
 
 def run_pipeline(source_path, question, mode="auto", k=5, audience=DEFAULT_AUDIENCE,
-                 artifact=DEFAULT_ARTIFACT, llm=None, show_prompt=False, log=print):
+                 artifact=DEFAULT_ARTIFACT, llm=None, show_prompt=False, log=print, retries=1):
     """Load -> inspect -> select context -> prompt -> LLM -> validate -> save. Raises typed errors."""
     text = load_source(source_path)
     log(f"Source: {Path(source_path).name}  {inspect_source(text)}")
@@ -51,8 +51,26 @@ def run_pipeline(source_path, question, mode="auto", k=5, audience=DEFAULT_AUDIE
             for m in messages:
                 log(f"[{m['role']}]\n{m['content']}\n")
             log("--- END PROMPT ---\n")
-        raw = (llm or llm_client.call_llm)(messages)
-        result = parse_and_validate(raw, selection.sections)
+        ask = llm or llm_client.call_llm
+        raw = ask(messages)
+        try:
+            result = parse_and_validate(raw, selection.sections)
+        except OutputFormatError as exc:
+            if retries <= 0:
+                raise
+            # One more try: tell the model what was wrong. A second failure is raised as before.
+            log(f"Reply rejected ({exc}) Asking the model once more.")
+            messages = messages + [
+                {"role": "assistant", "content": raw},
+                {"role": "user", "content": (
+                    f"Your reply was rejected: {exc} Fix the quotes: each quote must be ONE short sentence or ONE list item, "
+                    "copied exactly, word for word, from a single section, with no word added, dropped or changed. "
+                    "Never join sentences from different places or different sections into one quote; "
+                    "use several short quotes instead. Keep the answer to facts those quotes state. "
+                    "Reply again in the same JSON format.")},
+            ]
+            raw = ask(messages)
+            result = parse_and_validate(raw, selection.sections)
 
     path = write_output(question, Path(source_path).name, selection, result)
     return result, selection, path

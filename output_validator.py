@@ -8,9 +8,54 @@ class OutputFormatError(Exception):
 
 
 def normalize(text: str) -> str:
-    """Collapse whitespace and fold curly quotes. Does not change case or words."""
+    """Collapse whitespace, fold curly quotes and ignore markdown emphasis marks.
+
+    The words themselves are never changed: a quote still has to appear word for word in
+    the section. Bold markers (**text**) are dropped on both sides, because a model usually
+    quotes the words and leaves out the formatting marks.
+    """
     text = text.replace("‘", "'").replace("’", "'").replace("“", '"').replace("”", '"')
+    text = re.sub(r"\*\*|__|`", "", text)
     return " ".join(text.split())
+
+
+MIN_FRAGMENT_CHARS = 8  # parts of a quote joined with "..." must be at least this long
+
+
+def quote_in_section(quote: str, section_text: str) -> bool:
+    """True if the quote appears word for word in the section (both already normalized or not).
+
+    A quote may join passages with an ellipsis ("..." or "…"). Then every part must appear
+    in the section, in the same order, and no part may be trivially short.
+    """
+    # Second try: a model often flattens a bullet list into one sentence and drops the "- " marks.
+    return _match(quote, section_text) or _match(_drop_list_marks(quote), _drop_list_marks(section_text))
+
+
+_LIST_MARK = re.compile(r"(?m)^[ \t]*(?:[-*•]|\d+[.)])[ \t]+")
+
+
+def _drop_list_marks(text: str) -> str:
+    """Remove bullet and number marks at the start of a line (words are not touched)."""
+    return _LIST_MARK.sub("", text)
+
+
+def _match(quote: str, section_text: str) -> bool:
+    section = normalize(section_text)
+    # Punctuation at the edges of a part is ignored: a quote may stop mid-sentence and end with a period.
+    parts = [normalize(p).strip(" .,;:") for p in re.split(r"\.\.\.|…", quote)]
+    parts = [p for p in parts if p]
+    if not parts:
+        return False
+    if len(parts) > 1 and any(len(p) < MIN_FRAGMENT_CHARS for p in parts):
+        return False
+    position = 0
+    for part in parts:
+        found = section.find(part, position)
+        if found < 0:
+            return False
+        position = found + len(part)
+    return True
 
 
 def parse_and_validate(raw: str, selected_sections: list) -> dict:
@@ -31,7 +76,7 @@ def parse_and_validate(raw: str, selected_sections: list) -> dict:
     if problems:
         raise OutputFormatError("Output does not match the format: " + "; ".join(problems) + ".")
 
-    by_id = {s.id: normalize(s.text) for s in selected_sections}
+    by_id = {s.id: s.text for s in selected_sections}
     if data["answerable"]:
         if not data["answer"].strip():
             problems.append("answerable is true but the answer is empty")
@@ -42,7 +87,7 @@ def parse_and_validate(raw: str, selected_sections: list) -> dict:
         quote = cit.get("quote") if isinstance(cit, dict) else None
         if sid not in by_id:
             problems.append(f"citation {i} points to a section that was not provided ({sid})")
-        elif not quote or normalize(quote) not in by_id[sid]:
+        elif not quote or not quote_in_section(quote, by_id[sid]):
             problems.append(f"citation {i} quote was not found verbatim in {sid}")
     if problems:
         raise OutputFormatError("Output failed validation: " + "; ".join(problems) + ".")
