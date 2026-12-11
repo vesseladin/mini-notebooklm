@@ -98,6 +98,43 @@ class RetrievalTests(unittest.TestCase):
         self.assertEqual(sel.sections, [])
 
 
+class QuoteMarkdownTests(unittest.TestCase):
+    def setUp(self):
+        from source_loader import Section
+        self.sections = [Section("S01", "Food", "**Beanline Coffee Bar (Deck 4)** opens at 10:00 a.m. on boarding day.")]
+
+    def _reply(self, quote):
+        return ('{"answerable": true, "answer": "x", "citations": '
+                f'[{{"section_id": "S01", "quote": "{quote}"}}], "not_covered": ""}}')
+
+    def test_quote_without_bold_marks_is_accepted(self):
+        data = parse_and_validate(self._reply("Beanline Coffee Bar (Deck 4) opens at 10:00 a.m."), self.sections)
+        self.assertTrue(data["answerable"])
+
+    def test_invented_quote_is_still_rejected(self):
+        with self.assertRaises(OutputFormatError):
+            parse_and_validate(self._reply("Beanline Coffee Bar closes at 6:00 p.m."), self.sections)
+
+    def test_quote_ending_with_a_period_mid_sentence_is_accepted(self):
+        from source_loader import Section
+        sections = [Section("S01", "T", "It opens at 11:30 a.m. on boarding day and is included in your fare.")]
+        self.assertTrue(parse_and_validate(self._reply("opens at 11:30 a.m. on boarding day."), sections)["answerable"])
+
+    def test_ellipsis_joins_real_parts_in_order(self):
+        quote = "Beanline Coffee Bar (Deck 4)... opens at 10:00 a.m. on boarding day."
+        self.assertTrue(parse_and_validate(self._reply(quote), self.sections)["answerable"])
+
+    def test_ellipsis_with_wrong_order_or_invented_part_is_rejected(self):
+        for quote in ("opens at 10:00 a.m. on boarding day... Beanline Coffee Bar (Deck 4)",
+                      "Beanline Coffee Bar (Deck 4)... closes at 6:00 p.m. today"):
+            with self.assertRaises(OutputFormatError):
+                parse_and_validate(self._reply(quote), self.sections)
+
+    def test_ellipsis_with_tiny_part_is_rejected(self):
+        with self.assertRaises(OutputFormatError):
+            parse_and_validate(self._reply("Beanline... a.m."), self.sections)
+
+
 class RetrievalCheckScriptTests(unittest.TestCase):
     def setUp(self):
         import importlib.util
