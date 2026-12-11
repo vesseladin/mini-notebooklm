@@ -56,6 +56,11 @@ python app.py --ui            # optional Gradio interface
 ```
 Offline check without an API call: add `--mock`.
 
+Check which sections retrieval finds for a list of questions (offline, no API call). Add questions to `eval/retrieval_cases.csv`:
+```
+python eval/check_retrieval.py
+```
+
 ## Output
 Saved to `output/answer_<timestamp>.md` (readable) and `.json` (structured). Each file lists the source name, the question, the context method, the answer, the evidence quotes and the sections sent to the LLM.
 

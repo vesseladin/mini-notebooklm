@@ -98,6 +98,34 @@ class RetrievalTests(unittest.TestCase):
         self.assertEqual(sel.sections, [])
 
 
+class RetrievalCheckScriptTests(unittest.TestCase):
+    def setUp(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("check_retrieval", ROOT / "eval" / "check_retrieval.py")
+        self.mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.mod)
+        self.sections = split_sections(load_source(ROOT / "data" / "lantern_bay_guest_guide.md"))
+
+    def test_statuses(self):
+        cases = [
+            {"id": "a", "question": "Can I bring beer on board?", "expected": ["10"], "note": ""},
+            {"id": "b", "question": "Can I bring beer on board?", "expected": ["10", "S99"], "note": ""},
+            {"id": "c", "question": "zebra xylophone", "expected": ["10"], "note": ""},
+            {"id": "d", "question": "Can I smoke on the balcony?", "expected": [], "note": ""},
+        ]
+        statuses = [r["status"] for r in self.mod.evaluate(cases, self.sections, k=5)]
+        self.assertEqual(statuses, ["PASS", "PART", "MISS", "INFO"])
+
+    def test_case_file_loads_and_runs(self):
+        cases = self.mod.load_cases(ROOT / "eval" / "retrieval_cases.csv")
+        self.assertGreaterEqual(len(cases), 5)
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = self.mod.main(["--strict"])
+        self.assertEqual(code, 0)
+
+
 class ValidatorTests(unittest.TestCase):
     def setUp(self):
         self.sections = split_sections(load_source(SAMPLE))
