@@ -1,6 +1,6 @@
 # Mini NotebookLM: one-source question answering
 
-> Status: skeleton. Items marked TODO are decisions to make with your partner.
+> Status: working prototype. Retrieval, validation, saving and the four error cases are tested offline, and three real API runs gave correct answers. Items marked TODO are still open.
 
 ## Purpose and audience
 Answer questions from one official document, with citations, so newcomers do not have to guess.
@@ -46,7 +46,7 @@ Audience: first-time cruise passengers.
 3. Set the environment variable `OPENAI_API_KEY` in your operating system (not in the repository). Restart the terminal afterwards.
    Optional: `OPENAI_MODEL`.
 
-Required packages: `openai`. Optional: `gradio` (UI), `pypdf` (text PDFs).
+Packages in `requirements.txt`: `openai` and `gradio` (for the UI). Optional: `pypdf` (text PDFs).
 
 ## Run
 ```
@@ -75,10 +75,19 @@ Saved to `output/answer_<timestamp>.md` (readable) and `.json` (structured). Eac
 Run the offline tests: `python -m unittest discover -s tests`
 
 ## Limitation and next improvement
-TODO. Ideas to pick from:
-- Keyword retrieval can miss a paraphrased question and wrongly report "not covered". Next: embeddings or a hybrid search.
-- Section splitting depends on markdown headings. Next: smarter chunking for sources without headings.
-- Quote checking proves the quote exists, not that it supports the claim.
+**Main limitation: keyword retrieval depends on the guide's own words.** What we saw with `eval/check_retrieval.py`:
+- "How do I get a refund for a lost keycard?" does not find the Lantern Card section, because the guide never says "keycard". The section ranks 17th.
+- A correct section can sit right at the cutoff. The luggage delivery section ranks 4th for the suitcase question, which is why we keep the top 5.
+- A question the guide cannot answer ("Can I smoke on the balcony?") still pulls in an unrelated section, because retrieval cannot tell that nothing is relevant. The model then has to say "not covered" on its own. In the real Pool Grill trap run it did, but this rests on the prompt and the model, not on the retrieval step. TODO: run the smoking question with the real API to confirm.
+
+We reduced the problem with plural handling, a small synonym list (luggage, suitcase and bag; food, eat and hungry; and similar) and a top 5 cutoff. The synonym list only covers words we thought of.
+
+**Next improvement:** embedding-based retrieval, or a hybrid of embeddings and keywords, so that "keycard" finds "Lantern Card" without a hand-made list.
+
+**Smaller limitations:**
+- Quote checking proves the quote exists in the cited section, not that it supports the claim.
+- Section splitting depends on headings. A source without headings would need smarter chunking.
+- Cost and time figures come from one run and an estimate of tokens.
 
 ## Project layout
 `app.py` entry point and CLI, `source_loader.py` load/clean/split, `retriever.py` context selection, `prompt_builder.py` prompt template, `llm_client.py` OpenAI call and mocks, `output_validator.py` format and quote checks, `output_writer.py` saving, `data/` source, `output/` results, `eval/` test questions, `docs/` demo and planning notes.
