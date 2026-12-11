@@ -4,7 +4,7 @@ Partners: Sella (backend and retrieval)  and  Alex (prompt, UI and demo)
 
 Working style (picked): [ ] taking turns sharing the screen   [x] split tasks, meet every hour and combine
 
-Topic: cruise onboarding assistant for first-time passengers (source still to be agreed, see README).
+Topic: cruise onboarding assistant for first-time passengers. Source: a fictional LoveByte Cruises guest guide that we wrote (see README).
 
 ## Split (agreed)
 | Area | Owner | Files |
