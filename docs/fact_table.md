@@ -1,6 +1,6 @@
-# Fact table: Lantern Bay Cruises guest guide
+# Fact table: LoveByte Cruises guest guide
 
-Extracted from `data/lantern_bay_guest_guide.md` so that every fact can be checked before we trust the guide. All facts are invented by us for this fictional cruise line.
+Extracted from `data/lovebyte_guest_guide.md` so that every fact can be checked before we trust the guide. All facts are invented by us for this fictional cruise line.
 
 **How to use it**
 - Read each row as a passenger would. Put a check in the last column when you agree, or write the corrected fact in it.
@@ -20,11 +20,11 @@ Extracted from `data/lantern_bay_guest_guide.md` so that every fact can be check
 
 | ID | § | Topic | Fact | Scope | OK? |
 |---|---|---|---|---|---|
-| F01 | 1 | Ship | One ship, the Lantern Star, up to 1,800 guests | C | |
+| F01 | 1 | Ship | One ship, the MS LoveByte, up to 1,800 guests | C | |
 | F02 | 1 | Itinerary | Seven-night cruises from Harbor Terminal | C | |
 | F03 | 1 | Schedule | Boarding day is always Saturday. Ship sails 5:00 p.m. and returns the following Saturday morning | C | |
 | F04 | 1 | Priority | The booking confirmation overrides the guide if a sailing differs | C | |
-| F05 | 1 | Crew | Crew wear blue Lantern Bay jackets and can be asked for help | C | |
+| F05 | 1 | Crew | Crew wear blue LoveByte jackets and can be asked for help | C | |
 | F06 | 2 | Passport | For most itineraries the passport must be valid at least 6 months after the cruise ends | F | |
 | F07 | 2 | Documents | Carry in the carry-on: passport and any visa, boarding pass, arrival papers if you flew in, the card used for the onboard account | F | |
 | F08 | 2 | Immigration form | Without online check-in, fill in a short immigration form at the terminal, one per person | F | |
@@ -38,7 +38,7 @@ Extracted from `data/lantern_bay_guest_guide.md` so that every fact can be check
 | F16 | 3 | Terminal cutoff | Terminal check-in closes 2:30 p.m. on boarding day, for every guest, even if the ship has not sailed | F | |
 | F17 | 4 | Parking | 14 dollars per day, paid when collecting the car | F | |
 | F18 | 4 | Shuttle | Free shuttle from the main train station every 20 minutes, 9:30 a.m. to 2:30 p.m. on boarding day | F | |
-| F19 | 4 | Arrival steps | 1 porter at curb, 2 security, 3 check-in desk, 4 photo, 5 Lantern Card at the gangway | F | |
+| F19 | 4 | Arrival steps | 1 porter at curb, 2 security, 3 check-in desk, 4 photo, 5 LoveByte Card at the gangway | F | |
 | F20 | 4 | Porters | Available from 10:30 a.m. | F | |
 | F21 | 4 | Boarding opens | 11:00 a.m. | F | |
 | F22 | 4 | Time to board | Most guests are on board within 40 minutes of arriving | F | |
@@ -57,7 +57,7 @@ Extracted from `data/lantern_bay_guest_guide.md` so that every fact can be check
 | F35 | 7 | Late bags | Not arrived by 7:00 p.m.: go to Guest Services (Deck 5) with the claim receipt and cabin number | F | |
 | F36 | 7 | Untagged bags | Kept in a secure room on Deck 3 | F | |
 | F37 | 7, 8 | Cabin ready | Cabins are ready at about 1:30 p.m., announced by the crew | F | |
-| F38 | 8 | Door | The cabin door will not open with the Lantern Card before the room is released | F | |
+| F38 | 8 | Door | The cabin door will not open with the LoveByte Card before the room is released | F | |
 | F39 | 8 | Public areas | Decks 4, 5, 9, 10 and 11 are open from boarding | F | |
 | F40 | 8 | In the cabin | Welcome note, Daily Planner, life jackets (under beds or in wardrobe), card with dining time | F | |
 | F41 | 8 | Steward | Visits in the afternoon. Cleans every morning, prepares the bed in the evening. Do Not Disturb sign available | F | |
@@ -89,7 +89,7 @@ Extracted from `data/lantern_bay_guest_guide.md` so that every fact can be check
 | F67 | 14 | Allergen signs | Listed at Harbor Market and the Pool Grill, a chef at every station | F | |
 | F68 | 14 | No guarantee | Allergen-free kitchen not guaranteed. Nuts and wheat handled on board. Carry your own auto-injector in the carry-on | F | |
 | F69 | 14 | Health meals | Tell the head waiter if you need food at unusual times, for example for diabetes | L | |
-| F70 | 15 | Lantern Card | Received at the gangway. Cabin key, ID and payment | F | |
+| F70 | 15 | LoveByte Card | Received at the gangway. Cabin key, ID and payment | F | |
 | F71 | 15 | Cashless | No cash needed on board. Charged to the card registered at check-in. Balance in app or on cabin TV | F | |
 | F72 | 15 | Scanning | Scan the card every time you leave or return | F | |
 | F73 | 15 | Lost card | Guest Services (Deck 5). First replacement free, then 10 dollars each. Old card deactivated at once | F | |
@@ -99,7 +99,7 @@ Extracted from `data/lantern_bay_guest_guide.md` so that every fact can be check
 | F77 | 16 | Phones | Phones may join the ship network at sea at roaming rates. Use airplane mode and Wi-Fi only. In port check your roaming plan | L | |
 | F78 | 16 | Cabin phone | Free to other cabins and Guest Services. Dial 0 for Guest Services | L | |
 | F79 | 17 | Safety drill | Mandatory, 4:00 p.m. on boarding day, about 20 minutes, before sailing | F | |
-| F80 | 17 | Muster | Alarm: seven short blasts and one long. Station number on the Lantern Card and cabin door. No need to bring the life jacket | F | |
+| F80 | 17 | Muster | Alarm: seven short blasts and one long. Station number on the LoveByte Card and cabin door. No need to bring the life jacket | F | |
 | F81 | 17 | Missing the drill | Attendance scanned. Missed guests go to a make-up session before dinner and may repeat the full drill | F | |
 | F82 | 17 | Special cases | Children attend with an adult. Guests who cannot walk to the station tell Guest Services in advance | F | |
 | F83 | 18 | Medical Center | Deck 2. Routine visits 8:00 to 11:00 a.m. and 4:00 to 6:00 p.m. Emergencies around the clock, dial 22. Visits and medicine are charged | L | |
@@ -135,4 +135,4 @@ The guide gives **no answer** to these. A good assistant says so and points to G
 - Drinks packages.
 - Cabin sizes and bed types.
 - Currency used on board (the guide only says the ship is cashless, in dollars).
-- Whether a lost Lantern Card can be refunded (the guide gives only the replacement fee).
+- Whether a lost LoveByte Card can be refunded (the guide gives only the replacement fee).

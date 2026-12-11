@@ -9,23 +9,23 @@ Audience: first-time cruise passengers.
 ## Required decisions
 | Decision | Answer |
 |---|---|
-| Source | `data/lantern_bay_guest_guide.md`: a fictional guest guide for "Lantern Bay Cruises", written by us in original wording, so there is no licensing issue. 25,634 characters, about 6,400 tokens, 21 numbered sections (see "Source description") |
+| Source | `data/lovebyte_guest_guide.md`: a fictional guest guide for "LoveByte Cruises", written by us in original wording, so there is no licensing issue. 25,618 characters, about 6,400 tokens, 21 numbered sections (see "Source description") |
 | Question or content task | Answer a passenger's question using only the source |
 | Audience | First-time cruise passengers: no prior knowledge, plain language, no legal vocabulary |
 | Content artifact | Answer card: a plain-language answer, the supporting quotes with section ids, and a "not covered" note when the source is silent |
 | Output format | JSON validated in Python (`answerable`, `answer`, `citations`, `not_covered`), saved as markdown + JSON in `output/` |
 | LLM provider and model | OpenAI, `gpt-4o-mini` by default (`OPENAI_MODEL` to change). OpenAI's models page lists it as deprecated, so set `OPENAI_MODEL` to a current model if it stops working. Only this model was used; no second model was compared. |
 | Context method | Automatic: direct injection if the cleaned source is at most 24,000 characters (about 6k tokens), otherwise keyword retrieval of the top-ranked sections |
-| Why this context method fits one source | The guide is 25,634 characters (about 6,400 tokens), just over the 24,000-character limit, so the app uses retrieval. For the three demo questions the top 5 sections are about 6,100 to 6,400 characters, roughly a quarter of the source, so each question sends about a quarter of the tokens. Several questions need more than one section (for example luggage delivery uses sections 7 and 11), and a correct section can sit right at the cutoff when the wording differs from the guide, which is why we keep the top 5 and not the top 1 or 4. Time, measured on real runs: 2.9 to 4.0 seconds per question when the answer is one fact, and 5.4 to 6.8 seconds for the food question, whose answer lists several venues. Loading, retrieval and prompt building take about 0.15 seconds of that; the rest is the model call. Cost, estimated (token counts were not measured): about 2,000 input tokens and under 100 output tokens at the listed gpt-4o-mini price of 0.15 dollars per million input tokens and 0.60 dollars per million output tokens, which is about 0.03 cents per question. Sending the whole guide would use about three times the input tokens. |
+| Why this context method fits one source | The guide is 25,618 characters (about 6,400 tokens), just over the 24,000-character limit, so the app uses retrieval. For the three demo questions the top 5 sections are about 6,100 to 6,400 characters, roughly a quarter of the source, so each question sends about a quarter of the tokens. Several questions need more than one section (for example luggage delivery uses sections 7 and 11), and a correct section can sit right at the cutoff when the wording differs from the guide, which is why we keep the top 5 and not the top 1 or 4. Time, measured on real runs: 2.9 to 4.0 seconds per question when the answer is one fact, and 5.4 to 6.8 seconds for the food question, whose answer lists several venues. Loading, retrieval and prompt building take about 0.15 seconds of that; the rest is the model call. Cost, estimated (token counts were not measured): about 2,000 input tokens and under 100 output tokens at the listed gpt-4o-mini price of 0.15 dollars per million input tokens and 0.60 dollars per million output tokens, which is about 0.03 cents per question. Sending the whole guide would use about three times the input tokens. |
 | One known limitation | Keyword retrieval can miss a paraphrased question and wrongly report "not covered". Next: embeddings or a hybrid search |
 
 ## Source description
-**What it is:** a guest guide for first-time passengers of a made-up cruise line, Lantern Bay Cruises (ship: the Lantern Star). We wrote it ourselves, in original wording. The facts (times, prices, rules) are invented, loosely based on common cruise practice. No text from a real cruise line is included, which avoids copyright and terms-of-use problems.
+**What it is:** a guest guide for first-time passengers of a made-up cruise line, LoveByte Cruises (ship: the MS LoveByte). We wrote it ourselves, in original wording. The facts (times, prices, rules) are invented, loosely based on common cruise practice. No text from a real cruise line is included, which avoids copyright and terms-of-use problems.
 
 **Why fictional:** we first looked at real cruise-line pages, but their terms do not clearly allow reuse, and the pages were too small or did not cover our questions. Fictional data can be "garbage in, garbage out" if it is not checked, so every fact must be reviewed by both of us and matched to the test questions in `eval/test_questions.md`. TODO: confirm this review is done before the demo.
 
 **Size and structure** (from `inspect_source`):
-- 25,634 characters, 4,656 words, about 6,400 tokens
+- 25,618 characters, 4,649 words, about 6,400 tokens
 - 22 sections after splitting: a title plus 21 numbered sections (S02 to S22), each about 1,000 to 1,400 characters, with markdown headings so citations name a real section
 - Topics: documents, online check-in, terminal arrival, carry-on bag, checked luggage and delivery, banned items, drinks, boarding-day timeline, food and dining, allergies, onboard card and billing, Wi-Fi, safety drill, health and accessibility, ports, disembarkation, contacts
 
@@ -33,7 +33,7 @@ Audience: first-time cruise passengers.
 - The Pool Grill's opening time is given, but not its closing time (hallucination trap).
 - Luggage delivery is stated as 3:00 to 6:30 p.m., after loading starts at 1:30 p.m., so "will my suitcase be in my cabin at 1 pm?" is answered with no.
 
-**Known retrieval weakness:** wording that the guide never uses can be missed. For example, "keycard" does not match "Lantern Card", and the keyword search ranks that section 17th.
+**Known retrieval weakness:** wording that the guide never uses can be missed. For example, "keycard" does not match "LoveByte Card", and the keyword search ranks that section 17th.
 
 ## Setup
 1. Install Python 3.10 or newer. On this machine Anaconda is installed, so use an Anaconda Prompt.
@@ -50,8 +50,8 @@ Packages in `requirements.txt`: `openai` and `gradio` (for the UI). Optional: `p
 
 ## Run
 ```
-python app.py --source data/lantern_bay_guest_guide.md --question "What time does the Pool Grill close on boarding day?"
-python app.py --source data/lantern_bay_guest_guide.md --question "..." --show-prompt
+python app.py --source data/lovebyte_guest_guide.md --question "What time does the Pool Grill close on boarding day?"
+python app.py --source data/lovebyte_guest_guide.md --question "..." --show-prompt
 python app.py --ui            # optional Gradio interface
 ```
 Offline check without an API call: add `--mock`.
@@ -82,13 +82,13 @@ Run the offline tests: `python -m unittest discover -s tests`
 
 ## Limitation and next improvement
 **Main limitation: keyword retrieval depends on the guide's own words.** What we saw with `eval/check_retrieval.py`:
-- "How do I get a refund for a lost keycard?" does not find the Lantern Card section, because the guide never says "keycard". The section ranks 17th.
+- "How do I get a refund for a lost keycard?" does not find the LoveByte Card section, because the guide never says "keycard". The section ranks 17th.
 - A correct section can sit right at the cutoff. The luggage delivery section ranks 4th for the suitcase question, which is why we keep the top 5.
 - A question the guide cannot answer ("Can I smoke on the balcony?") still pulls in an unrelated section, because retrieval cannot tell that nothing is relevant. The model then has to say "not covered" on its own. In the real runs for the Pool Grill trap and the smoking question it did, but this rests on the prompt and the model, not on the retrieval step.
 
 We reduced the problem with plural handling, a small synonym list (luggage, suitcase and bag; food, eat and hungry; and similar) and a top 5 cutoff. The synonym list only covers words we thought of.
 
-**Next improvement:** embedding-based retrieval, or a hybrid of embeddings and keywords, so that "keycard" finds "Lantern Card" without a hand-made list.
+**Next improvement:** embedding-based retrieval, or a hybrid of embeddings and keywords, so that "keycard" finds "LoveByte Card" without a hand-made list.
 
 **Smaller limitations:**
 - Quote checking proves the quote exists in the cited section, not that it supports the claim. The check ignores bold marks and punctuation at the edges of a quote, and accepts a quote that joins parts with an ellipsis only if every part is in the section, in order. We added this after the model's correct quotes for the food question were rejected for formatting.
