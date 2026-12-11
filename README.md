@@ -61,6 +61,12 @@ Check which sections retrieval finds for a list of questions (offline, no API ca
 python eval/check_retrieval.py
 ```
 
+Run the same questions through the whole pipeline with the real model and write one table (answer, cited sections, time) to `eval/batch_results.md`. This calls the API, about 1 to 5 seconds per question. Use `--mock` to try it offline:
+```
+python eval/run_batch.py
+```
+The check column is only a hint, so read the answers yourself. A case can set `answerable` to `no` in the CSV when the guide cannot answer it.
+
 ## Output
 Saved to `output/answer_<timestamp>.md` (readable) and `.json` (structured). Each file lists the source name, the question, the context method, the answer, the evidence quotes and the sections sent to the LLM.
 

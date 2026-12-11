@@ -39,6 +39,8 @@ def load_cases(path) -> list:
             "question": (row.get("question") or "").strip(),
             "expected": [] if expected == ["NONE"] else expected,
             "note": (row.get("note") or "").strip(),
+            # optional column, used by run_batch.py: yes / no. Default: yes unless expected is NONE.
+            "answerable": (row.get("answerable") or "").strip().lower(),
         })
     return cases
 
