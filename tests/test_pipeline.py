@@ -79,6 +79,20 @@ class RetrievalTests(unittest.TestCase):
         sel = select_context("anything", self.sections, self.text)
         self.assertEqual(sel.method, "direct")
 
+    def test_synonyms_and_plurals_match(self):
+        from retriever import tokenize
+        self.assertEqual(tokenize("suitcases"), tokenize("luggage"))
+        self.assertEqual(tokenize("bags"), tokenize("Baggage"))
+        self.assertEqual(tokenize("class"), ["class"])
+
+    def test_suitcase_question_finds_luggage_delivery_section(self):
+        guide = ROOT / "data" / "lantern_bay_guest_guide.md"
+        text = load_source(guide)
+        sections = split_sections(text)
+        question = "I've checked my suitcase at the terminal. Will it be in my cabin at 1pm?"
+        top = [s.title for s, _ in rank_sections(question, sections)[:4]]
+        self.assertIn("7. When your luggage reaches the cabin", top)
+
     def test_retrieval_with_no_match_returns_nothing(self):
         sel = select_context("zebra xylophone", self.sections, self.text, mode="retrieval")
         self.assertEqual(sel.sections, [])
