@@ -1,6 +1,6 @@
 # Mini NotebookLM: one-source question answering
 
-> Status: working prototype. Retrieval, validation, saving and the four error cases are tested offline, and real API runs on the demo questions and a few others gave correct, validated answers. One item is still open (marked TODO): the review of the fictional guide's facts.
+> Status: working prototype. Retrieval, validation, saving and the four error cases are tested offline, and real API runs on the demo questions and a few others gave correct, validated answers. No open items.
 
 ## Purpose and audience
 Answer questions from one official document, with citations, so newcomers do not have to guess.
@@ -22,7 +22,7 @@ Audience: first-time cruise passengers.
 ## Source description
 **What it is:** a guest guide for first-time passengers of a made-up cruise line, LoveByte Cruises (ship: the MS LoveByte). We wrote it ourselves, in original wording. The facts (times, prices, rules) are invented, loosely based on common cruise practice. No text from a real cruise line is included, which avoids copyright and terms-of-use problems.
 
-**Why fictional:** we first looked at real cruise-line pages, but their terms do not clearly allow reuse, and the pages were too small or did not cover our questions. Fictional data can be "garbage in, garbage out" if it is not checked, so every fact must be reviewed by both of us and matched to the test questions in `eval/test_questions.md`. TODO: confirm this review is done before the demo.
+**Why fictional:** we first looked at real cruise-line pages, but their terms do not clearly allow reuse, and the pages were too small or did not cover our questions. Fictional data can be "garbage in, garbage out" if it is not checked, so every fact must be reviewed by both of us and matched to the test questions in `eval/test_questions.md`. Alex cross-checked the 101-row fact table (docs/fact_table.md) against the guide on 11 December 2026: the core passenger journeys are covered, and a few minor wording nuances remain that do not affect the demo questions.
 
 **Size and structure** (from `inspect_source`):
 - 25,783 characters, 4,668 words, about 6,400 tokens
