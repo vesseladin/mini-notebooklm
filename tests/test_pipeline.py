@@ -115,6 +115,20 @@ class QuoteMarkdownTests(unittest.TestCase):
         with self.assertRaises(OutputFormatError):
             parse_and_validate(self._reply("Beanline Coffee Bar closes at 6:00 p.m."), self.sections)
 
+    def test_quote_that_flattens_a_bullet_list_is_accepted(self):
+        from source_loader import Section
+        text = "Bring these with you:\n\n- Your passport, and any visa.\n- Your boarding pass.\n\n1. Hand your bags to a porter.\n2. Collect a receipt."
+        sections = [Section("S01", "T", text)]
+        for quote in ("Bring these with you: Your passport, and any visa. Your boarding pass.",
+                      "Hand your bags to a porter. Collect a receipt."):
+            self.assertTrue(parse_and_validate(self._reply(quote), sections)["answerable"])
+
+    def test_flattened_list_with_an_invented_item_is_rejected(self):
+        from source_loader import Section
+        sections = [Section("S01", "T", "Bring these with you:\n\n- Your passport.\n- Your boarding pass.")]
+        with self.assertRaises(OutputFormatError):
+            parse_and_validate(self._reply("Bring these with you: Your passport. Your vaccination card."), sections)
+
     def test_quote_ending_with_a_period_mid_sentence_is_accepted(self):
         from source_loader import Section
         sections = [Section("S01", "T", "It opens at 11:30 a.m. on boarding day and is included in your fare.")]

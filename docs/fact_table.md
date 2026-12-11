@@ -61,11 +61,11 @@ Extracted from `data/lovebyte_guest_guide.md` so that every fact can be checked 
 | F39 | 8 | Public areas | Decks 4, 5, 9, 10 and 11 are open from boarding | F | |
 | F40 | 8 | In the cabin | Welcome note, Daily Planner, life jackets (under beds or in wardrobe), card with dining time | F | |
 | F41 | 8 | Steward | Visits in the afternoon. Cleans every morning, prepares the bed in the evening. Do Not Disturb sign available | F | |
-| F42 | 9 | Banned items | Irons and steamers; kettles, toasters, coffee machines and other heating appliances; candles and incense; drones, hoverboards, e-scooters; surge-protected power strips; weapons, knives with blades over 6 cm, fireworks, flammable liquids; spirits and beer | F | |
-| F43 | 9 | Plain extension cord | Allowed without surge protection, one per cabin | F | |
-| F44 | 9 | Removed items | Removed at the terminal, returned at the end unless illegal | F | |
-| F45 | 9 | Allowed items | Hair dryers (every cabin has one), medical devices such as CPAP and insulin pumps, electric toothbrushes and razors, small travel fans, magnets | F | |
-| F46 | 9 | Iron | Each cabin has an iron on request. Laundry service open daily | F | |
+| F42 | 9 | Banned items | Irons and steamers; kettles, toasters, coffee machines and other heating appliances; candles and incense; drones, hoverboards, e-scooters; surge-protected power strips; weapons, knives with blades over 6 cm, fireworks, flammable liquids; spirits and beer | F | ✓ |
+| F43 | 9 | Plain extension cord | Allowed without surge protection, one per cabin | F | ✓ |
+| F44 | 9 | Removed items | Prohibited items are removed at the terminal and returned at the end of the cruise unless illegal. Restricted alcohol follows the separate return procedure in Section 10. | F | ✓ |
+| F45 | 9 | Allowed items | Hair dryers (every cabin has one), medical devices such as CPAP and insulin pumps, electric toothbrushes and razors, small travel fans, magnets | F | ✓ |
+| F46 | 9 | Iron | Personal irons and steamers are prohibited. Only ship-provided irons are permitted and are available on request. Laundry service is open daily. | F | ✓ |
 | F47 | 10 | Wine | One 750 ml bottle of wine or champagne per adult (21+), carried in the carry-on, on boarding day | F | |
 | F48 | 10 | Corkage | 18 dollars if drunk in a restaurant or bar. Free in the cabin or on the balcony | F | |
 | F49 | 10 | Other alcohol | Spirits, beer and extra wine are collected at the security checkpoint in the terminal with a receipt and delivered to the cabin on the last evening | F | |
