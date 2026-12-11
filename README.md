@@ -46,7 +46,7 @@ Audience: first-time cruise passengers.
 3. Set the environment variable `OPENAI_API_KEY` in your operating system (not in the repository). Restart the terminal afterwards.
    Optional: `OPENAI_MODEL`.
 
-Required packages: `openai`. Optional: `gradio` (UI), `pypdf` (text PDFs).
+Packages in `requirements.txt`: `openai` and `gradio` (for the UI). Optional: `pypdf` (text PDFs).
 
 ## Run
 ```
