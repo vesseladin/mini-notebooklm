@@ -10,7 +10,7 @@ Topic: cruise onboarding assistant for first-time passengers (source still to be
 | Area | Owner | Files |
 |---|---|---|
 | Source cleaning, sections, retrieval, retrieval tests, error handling for source problems | Sella | `source_loader.py`, `retriever.py`, `data/` |
-| Prompt, answer format, UI, demo script, test questions | Alex | `prompt_builder.py`, `app.py --ui`, `docs/demo_script.md`, `eval/` |
+| Prompt, answer format, UI, demo, test questions | Alex | `prompt_builder.py`, `app.py --ui`, `eval/` |
 | LLM call, output validation, README decisions table | shared (Sella starts the code, Alex reviews the wording) | `llm_client.py`, `output_validator.py`, `README.md` |
 
 ## Interface between the two halves (so nobody blocks the other)
