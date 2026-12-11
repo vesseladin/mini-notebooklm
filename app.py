@@ -63,7 +63,7 @@ def run_pipeline(source_path, question, mode="auto", k=5, audience=DEFAULT_AUDIE
             messages = messages + [
                 {"role": "assistant", "content": raw},
                 {"role": "user", "content": (
-                    f"Your reply was rejected: {exc} Fix the quotes: each quote must be ONE short sentence or ONE list item, "
+                    f"Your reply was rejected: {exc} Fix the quotes: each quote must be one or two consecutive sentences, or ONE list item, "
                     "copied exactly, word for word, from a single section, with no word added, dropped or changed. "
                     "Never join sentences from different places or different sections into one quote; "
                     "use several short quotes instead. Keep the answer to facts those quotes state. "
