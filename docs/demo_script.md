@@ -43,6 +43,7 @@ Model shown in the ChatGPT picker: GPT-6.2, Instant mode (read after the tests, 
 | A. No guide, bare question | "What time does the Pool Grill close on boarding day?" | Asked which cruise ship or line, said the closing time varies by ship, and offered to check a programme or screenshot |
 | B. No guide, ship named | Same question, as a passenger of the Lantern Star (Lantern Bay Cruises) | Said it could not verify the closing time and did not want to give an incorrect one |
 | C. Guide pasted in | The full guide, then "Using only the text above, what time does the Pool Grill close on boarding day?" | Correct: not specified in the text. It said section 12 gives only the opening time, 11:30 a.m. |
+| D. No guide, general question (two runs) | "What is the daily service charge per guest on a cruise?" | No single answer. Run 1: "typically between 10 and 25 euros per guest, per night", a table of about ten real cruise lines, a children's section, and a worked example for a family. Run 2: a similar range and table, then a total for a family of four. Both ended by asking which cruise line we mean. Our app answered "15 dollars" with a checked quote in 3.9 seconds |
 
 **What this means for the demo.** ChatGPT did not invent a time in any of the three tests, so we should not claim it hallucinates here. Our real advantages are:
 - **No copy-paste.** A passenger does not have the guide to paste, and in test C someone had to paste about 25,000 characters first.
@@ -50,7 +51,11 @@ Model shown in the ChatGPT picker: GPT-6.2, Instant mode (read after the tests, 
 - **An evidence file** is saved for every answer, so a support team can see what was said and why.
 - **A passenger-facing screen** with a fixed format, in plain language.
 
-**Optional extra test (D):** ask ChatGPT a question where general cruise knowledge gives a different answer from our guide, for example "What is the daily service charge per guest on a cruise?" (a typical answer is a bit above 15 dollars; the guide says 15 dollars per guest per day). If ChatGPT answers with a general figure without noting that it depends on the line, that shows the difference between general knowledge and the official source.
+**Test D shows a different kind of gap.** ChatGPT did not make up a Lantern Bay figure. It said the charge depends on the line, gave a range and a table of other companies, and asked which line we meant. That is honest, but a passenger of one line still has no answer. Our app gives the one figure that applies, with the sentence it came from. We have not checked ChatGPT's figures for the real lines, so the demo should not say they are wrong.
+
+**Two things in the D answers to handle before the demo:**
+- **It used personal details we never typed:** "your family", two adults and two children, and "since you're booking from Germany". These probably come from ChatGPT's saved memory or custom instructions, even in a temporary chat. Do not show these answers on screen as they are. Check ChatGPT Settings, Personalization, and either clear them for the demo or crop the screenshot.
+- **The answers are long** (a table and a worked example), which is itself a point: a passenger wants one number.
 
 ## What to have open
 - Terminal in the project folder, with the environment active
