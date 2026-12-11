@@ -16,7 +16,7 @@ x-wheelchair,I use a wheelchair. Can I get on the ship?,18,,
 x-ports,Do I need my passport when I go ashore?,19|2,,
 x-leaving,When do I have to leave the cabin on the last morning?,20,,
 x-help,Who do I call if I lose my bags?,21|7,KNOWN MISS: the guide says go to Guest Services if bags have not arrived; the model said not covered,
-x-card,What is the Lantern Card for?,15,,
+x-card,What is the LoveByte Card for?,15,,
 x-service,Is the service charge optional?,16,,
 x-trap-spa,What time does the spa open on boarding day?,,Trap: guide does not give spa hours,no
 x-trap-kids,Is there a kids' club for toddlers?,,Trap: not covered,no

@@ -30,7 +30,7 @@ from app import friendly_error, run_pipeline  # noqa: E402
 from check_retrieval import load_cases, section_matches  # noqa: E402
 from source_loader import load_source, split_sections  # noqa: E402
 
-DEFAULT_SOURCE = ROOT / "data" / "lantern_bay_guest_guide.md"
+DEFAULT_SOURCE = ROOT / "data" / "lovebyte_guest_guide.md"
 DEFAULT_CASES = ROOT / "eval" / "retrieval_cases.csv"
 DEFAULT_OUT = ROOT / "eval" / "batch_results.md"
 

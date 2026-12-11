@@ -16,7 +16,7 @@ from retriever import select_context
 from source_loader import SourceEmptyError, SourceError, SourceMissingError, inspect_source, load_source, split_sections
 
 TITLE = "Mini NotebookLM - one-source question answering"
-DEFAULT_SOURCE = "data/lantern_bay_guest_guide.md"
+DEFAULT_SOURCE = "data/lovebyte_guest_guide.md"
 
 DEMO_ERRORS = {
     "missing": {"source": "data/does_not_exist.md"},

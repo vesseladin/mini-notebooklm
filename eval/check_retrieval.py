@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT))
 from retriever import rank_sections  # noqa: E402
 from source_loader import SourceError, load_source, split_sections  # noqa: E402
 
-DEFAULT_SOURCE = ROOT / "data" / "lantern_bay_guest_guide.md"
+DEFAULT_SOURCE = ROOT / "data" / "lovebyte_guest_guide.md"
 DEFAULT_CASES = ROOT / "eval" / "retrieval_cases.csv"
 DEFAULT_K = 5  # same as the app's default
 

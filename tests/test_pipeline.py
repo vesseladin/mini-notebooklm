@@ -86,7 +86,7 @@ class RetrievalTests(unittest.TestCase):
         self.assertEqual(tokenize("class"), ["class"])
 
     def test_suitcase_question_finds_luggage_delivery_section(self):
-        guide = ROOT / "data" / "lantern_bay_guest_guide.md"
+        guide = ROOT / "data" / "lovebyte_guest_guide.md"
         text = load_source(guide)
         sections = split_sections(text)
         question = "I've checked my suitcase at the terminal. Will it be in my cabin at 1pm?"
@@ -155,7 +155,7 @@ class RetrievalCheckScriptTests(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("check_retrieval", ROOT / "eval" / "check_retrieval.py")
         self.mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.mod)
-        self.sections = split_sections(load_source(ROOT / "data" / "lantern_bay_guest_guide.md"))
+        self.sections = split_sections(load_source(ROOT / "data" / "lovebyte_guest_guide.md"))
 
     def test_statuses(self):
         cases = [
