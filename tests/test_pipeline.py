@@ -33,6 +33,39 @@ class LoaderTests(unittest.TestCase):
         self.assertIn("Vacation", [s.title for s in sections])
 
 
+FAKE_PAGE = """<html><head><title>Fake FAQ</title><script>var x = 1;</script></head><body>
+<header><a>Menu item</a></header>
+<div><ul><li>English</li><li>German</li></ul><p>Chat 000-000</p></div>
+<h1>How does boarding work?</h1>
+<p>Boarding follows a simple flow at the terminal, and your time is on the pass.</p>
+<p><b>At the terminal</b></p>
+<ul><li><p>Show your passport and boarding pass at the desk.</p></li></ul>
+<p><b>Luggage</b></p>
+<ul><li><p>Bags arrive in the cabin later in the afternoon.<br>Keep valuables with you.</p></li></ul>
+<footer><a>Terms</a> Careers</footer></body></html>"""
+
+
+class HtmlLoaderTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        path = Path(self.tmp.name) / "page.html"
+        path.write_text(FAKE_PAGE, encoding="utf-8")
+        self.text = load_source(path)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_page_chrome_is_removed(self):
+        for junk in ["Menu item", "English", "Chat 000-000", "Careers", "var x"]:
+            self.assertNotIn(junk, self.text)
+
+    def test_headings_become_section_titles(self):
+        sections = split_sections(self.text)
+        self.assertEqual([s.title for s in sections],
+                         ["How does boarding work?", "At the terminal", "Luggage"])
+        self.assertIn("later in the afternoon", sections[2].text)
+
+
 class RetrievalTests(unittest.TestCase):
     def setUp(self):
         self.text = load_source(SAMPLE)

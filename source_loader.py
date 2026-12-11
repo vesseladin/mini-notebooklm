@@ -57,11 +57,42 @@ def _read_pdf(p: Path) -> str:
     return "\n\n".join((page.extract_text() or "") for page in reader.pages)
 
 
+_PAGE_CHROME_TAGS = "script|style|nav|footer|header|aside|noscript|svg|form|select|button"
+
+
 def _strip_html(raw: str) -> str:
-    raw = re.sub(r"(?is)<(script|style|nav|footer).*?</\1>", " ", raw)
-    raw = re.sub(r"(?i)</(p|div|h[1-6]|li|tr)>", "\n", raw)
-    raw = re.sub(r"(?s)<[^>]+>", " ", raw)
-    return html.unescape(raw)
+    """Turn a web page into text: drop page chrome, keep headings as markdown headings.
+
+    - Removes comments and navigation-type blocks (menus, header, footer, forms).
+    - <h1>..<h6> and short bold-only paragraphs become markdown headings, so
+      split_sections gives real section titles for citations.
+    - If a first-level heading exists, everything before it (language lists, menus)
+      is dropped, as long as usable text remains after it.
+    """
+    raw = re.sub(r"(?s)<!--.*?-->", " ", raw)
+    raw = re.sub(rf"(?is)<({_PAGE_CHROME_TAGS})\b.*?</\1>", " ", raw)
+    raw = re.sub(
+        r"(?is)<h([1-6])\b[^>]*>(.*?)</h\1>",
+        lambda m: "\n\n" + "#" * int(m.group(1)) + " " + _plain(m.group(2)) + "\n\n",
+        raw,
+    )
+    raw = re.sub(
+        r"(?is)<p\b[^>]*>\s*<(b|strong)>\s*([^<]{1,80}?)\s*</\1>\s*</p>",
+        lambda m: "\n\n## " + m.group(2).strip() + "\n\n",
+        raw,
+    )
+    first_h1 = re.search(r"(?m)^# ", raw)
+    if first_h1 and len(_plain(raw[first_h1.start():])) >= MIN_USABLE_CHARS:
+        raw = raw[first_h1.start():]
+    raw = re.sub(r"(?i)</(p|div|li|tr)>|<br\s*/?>", "\n", raw)
+    text = html.unescape(re.sub(r"(?s)<[^>]+>", " ", raw))
+    text = re.sub(r"[ \t]+", " ", text)
+    return re.sub(r"(?m)^ +| +$", "", text)
+
+
+def _plain(fragment: str) -> str:
+    """Tags removed and whitespace collapsed, for one short fragment."""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"(?s)<[^>]+>", " ", fragment))).strip()
 
 
 def clean_text(text: str) -> str:
