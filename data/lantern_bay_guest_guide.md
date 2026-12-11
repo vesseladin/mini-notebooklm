@@ -109,11 +109,11 @@ Cabin stewards clean each cabin every morning and prepare the bed in the evening
 
 ## 9. What you must leave at home
 
-For everyone's safety, some items are not allowed on board, either in carry-on or in checked bags. Security staff will remove these items at the terminal. They will be returned at the end of the cruise unless the item is illegal.
+For everyone's safety, some items are prohibited in both carry-on and checked luggage. If you have accidentally packed a prohibited item, security staff will remove it at the terminal. These items will be returned at the end of your cruise unless they are illegal. Restricted alcohol follows a separate collection and return procedure, explained in Section 10.
 
 Not allowed:
 
-- Clothes irons and clothes steamers. Each cabin has an iron available on request, and the laundry service is open daily.
+- Personal clothes irons and clothes steamers. Only ship-provided irons are permitted and are available on request. The laundry service is also open daily.
 - Kettles, toasters, coffee machines, and any other heating appliance.
 - Candles, incense, and anything that burns.
 - Drones, hoverboards, and e-scooters.
