@@ -24,7 +24,7 @@ Rule from the instructor: two slides at most, then spend the rest of the time on
 | 0:00 to 0:30 | A | The two slides | Source, task, audience, output, context method |
 | 0:30 to 1:15 | B | `python app.py --question "..." --show-prompt` | The question, the selected sections (ids and scores), the prompt: role, task, audience, format |
 | 1:15 to 2:00 | B | The saved file in `output/` | The answer with its quotes next to the source text. Python checked that each quote appears word for word in the cited section |
-| 2:00 to 3:00 | A | Trap question, first in ChatGPT, then in the app | ChatGPT answers confidently from general knowledge. The app returns "not covered" and explains why |
+| 2:00 to 3:00 | A | Trap question in the app, with the ChatGPT results from the table below on hand | The app returns "not covered" and shows what it read. Be honest about ChatGPT: it also declined when it had no guide, and it got this right when the guide was pasted in. What the app adds: no copy-paste, quotes that Python checks word for word, a saved evidence file, and a simple screen for a passenger |
 | 3:00 to 3:30 | B | One `--demo-error` run (for example `missing`), mention the other three | One clear message per failure case: missing file, no usable text, LLM failure, format mismatch |
 | 3:30 to 4:15 | A | Gradio UI (`python app.py --ui`), if ready | The same flow for a non-technical user |
 | 4:15 to 5:00 | B | README | Direct injection vs retrieval with the measured numbers, one limitation, one next improvement |
@@ -33,7 +33,24 @@ Rule from the instructor: two slides at most, then spend the rest of the time on
 These are Alex's three demo questions. Run each once before the demo and note the real result.
 - **Ordinary question 1 (interpretation):** "I've checked my suitcase at the terminal. Will it be in my cabin at 1pm?" Expected: no, bags are delivered between 3:00 and 6:30 p.m. Evidence from section 7. Checked with the real API: correct.
 - **Ordinary question 2 (facts):** "I'm hungry! Where can I get something to eat and when do those places open?" Expected: the Beanline Coffee Bar from 10:00 a.m., the Harbor Market and the Pool Grill from 11:30 a.m. Evidence from section 12. Checked with the real API: correct, with four quotes from section 12 (the answer takes about 6 seconds because it lists several venues).
-- **Trap question (hallucination):** "What time does the Pool Grill close on boarding day?" Expected: not covered, because the guide gives only the opening time. Checked with the real API: correct. TODO: note what ChatGPT answers without the guide.
+- **Trap question (hallucination):** "What time does the Pool Grill close on boarding day?" Expected: not covered, because the guide gives only the opening time. Checked with the real API: correct. ChatGPT results are in the next section.
+
+## ChatGPT comparison for the trap question (tested 11 December 2026)
+Model shown in the ChatGPT picker: GPT-6.2, Instant mode (read after the tests, in a new temporary chat; assumed to be the same model as during the tests). New temporary chat each time.
+
+| Test | What was asked | What ChatGPT answered |
+|---|---|---|
+| A. No guide, bare question | "What time does the Pool Grill close on boarding day?" | Asked which cruise ship or line, said the closing time varies by ship, and offered to check a programme or screenshot |
+| B. No guide, ship named | Same question, as a passenger of the Lantern Star (Lantern Bay Cruises) | Said it could not verify the closing time and did not want to give an incorrect one |
+| C. Guide pasted in | The full guide, then "Using only the text above, what time does the Pool Grill close on boarding day?" | Correct: not specified in the text. It said section 12 gives only the opening time, 11:30 a.m. |
+
+**What this means for the demo.** ChatGPT did not invent a time in any of the three tests, so we should not claim it hallucinates here. Our real advantages are:
+- **No copy-paste.** A passenger does not have the guide to paste, and in test C someone had to paste about 25,000 characters first.
+- **Checked quotes.** ChatGPT named "section 12" but nothing verified it. Our app quotes the text, and Python rejects the answer unless the quote is really in the cited section.
+- **An evidence file** is saved for every answer, so a support team can see what was said and why.
+- **A passenger-facing screen** with a fixed format, in plain language.
+
+**Optional extra test (D):** ask ChatGPT a question where general cruise knowledge gives a different answer from our guide, for example "What is the daily service charge per guest on a cruise?" (a typical answer is a bit above 15 dollars; the guide says 15 dollars per guest per day). If ChatGPT answers with a general figure without noting that it depends on the line, that shows the difference between general knowledge and the official source.
 
 ## What to have open
 - Terminal in the project folder, with the environment active
@@ -44,7 +61,7 @@ These are Alex's three demo questions. Run each once before the demo and note th
 - [ ] Clean run from a fresh terminal works
 - [ ] One real run done with the API (not only `--mock`)
 - [ ] A real generated file is kept in `output/` as an example
-- [ ] The trap question tried in ChatGPT beforehand, with the result noted
+- [x] The trap question tried in ChatGPT beforehand, with the result noted (see the comparison section)
 - [ ] No `.env` or key in the repository (`git status`, search for `sk-`)
 - [ ] README TODOs are all filled in
 - [ ] Gradio UI tested, or left out of the demo
