@@ -9,18 +9,31 @@ Audience: first-time cruise passengers.
 ## Required decisions
 | Decision | Answer |
 |---|---|
-| Source | TODO (name, link, license, size). One real PDF or markdown file, loaded locally. Candidates are listed in `docs/sources_shortlist.md` |
+| Source | `data/lantern_bay_guest_guide.md`: a fictional guest guide for "Lantern Bay Cruises", written by us in original wording, so there is no licensing issue. 25,596 characters, about 6,400 tokens, 21 numbered sections (see "Source description") |
 | Question or content task | Answer a passenger's question using only the source |
 | Audience | First-time cruise passengers: no prior knowledge, plain language, no legal vocabulary |
 | Content artifact | Answer card: a plain-language answer, the supporting quotes with section ids, and a "not covered" note when the source is silent |
 | Output format | JSON validated in Python (`answerable`, `answer`, `citations`, `not_covered`), saved as markdown + JSON in `output/` |
 | LLM provider and model | OpenAI, `gpt-4o-mini` by default (`OPENAI_MODEL` to change). TODO: note which second model was compared, if any |
 | Context method | Automatic: direct injection if the cleaned source is at most 24,000 characters (about 6k tokens), otherwise keyword retrieval of the top-ranked sections |
-| Why this context method fits one source | TODO: three sentences using the measured source size in tokens, how many test questions need several sections, and cost and time per query |
+| Why this context method fits one source | The guide is 25,596 characters (about 6,400 tokens), just over the 24,000-character limit, so the app uses retrieval. For the three demo questions the top 4 sections are about 4,900 to 5,200 characters, roughly 20% of the source, so each question sends about a fifth of the tokens. Several questions need more than one section (for example luggage delivery uses sections 7 and 11), which is why we keep the top 4 and not the top 1. TODO: add measured cost and time per query after the real API runs |
 | One known limitation | Keyword retrieval can miss a paraphrased question and wrongly report "not covered". Next: embeddings or a hybrid search |
 
 ## Source description
-TODO: what it is, where it comes from, number of characters and tokens (run the app and copy the `inspect_source` line), structure.
+**What it is:** a guest guide for first-time passengers of a made-up cruise line, Lantern Bay Cruises (ship: the Lantern Star). We wrote it ourselves, in original wording. The facts (times, prices, rules) are invented, loosely based on common cruise practice. No text from a real cruise line is included, which avoids copyright and terms-of-use problems.
+
+**Why fictional:** we first looked at real cruise-line pages, but their terms do not clearly allow reuse, and the pages were too small or did not cover our questions. Fictional data can be "garbage in, garbage out" if it is not checked, so every fact must be reviewed by both of us and matched to the test questions in `eval/test_questions.md`. TODO: confirm this review is done before the demo.
+
+**Size and structure** (from `inspect_source`):
+- 25,596 characters, 4,648 words, about 6,400 tokens
+- 22 sections after splitting: a title plus 21 numbered sections (S02 to S22), each about 1,000 to 1,400 characters, with markdown headings so citations name a real section
+- Topics: documents, online check-in, terminal arrival, carry-on bag, checked luggage and delivery, banned items, drinks, boarding-day timeline, food and dining, allergies, onboard card and billing, Wi-Fi, safety drill, health and accessibility, ports, disembarkation, contacts
+
+**Planted test cases:**
+- The Pool Grill's opening time is given, but not its closing time (hallucination trap).
+- Luggage delivery is stated as 3:00 to 6:30 p.m., after loading starts at 1:30 p.m., so "will my suitcase be in my cabin at 1 pm?" is answered with no.
+
+**Known retrieval weakness:** wording that the guide never uses can be missed. For example, "keycard" does not match "Lantern Card", and the keyword search ranks that section 17th.
 
 ## Setup
 1. Install Python 3.10 or newer. On this machine Anaconda is installed, so use an Anaconda Prompt.
@@ -37,8 +50,8 @@ Required packages: `openai`. Optional: `gradio` (UI), `pypdf` (text PDFs).
 
 ## Run
 ```
-python app.py --question "How many vacation days do I get?"
-python app.py --source data/your_source.md --question "..." --show-prompt
+python app.py --source data/lantern_bay_guest_guide.md --question "What time does the Pool Grill close on boarding day?"
+python app.py --source data/lantern_bay_guest_guide.md --question "..." --show-prompt
 python app.py --ui            # optional Gradio interface
 ```
 Offline check without an API call: add `--mock`.

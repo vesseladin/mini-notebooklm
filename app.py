@@ -1,7 +1,7 @@
 """Mini NotebookLM: ask a question about one source and get a cited, source-grounded answer.
 
 Purpose: help newcomers get answers from official documents without guessing.
-Run:  python app.py --question "How many vacation days do I get?"
+Run:  python app.py --question "What time does the Pool Grill close on boarding day?"
 """
 import argparse
 import sys
@@ -16,7 +16,7 @@ from retriever import select_context
 from source_loader import SourceEmptyError, SourceError, SourceMissingError, inspect_source, load_source, split_sections
 
 TITLE = "Mini NotebookLM - one-source question answering"
-DEFAULT_SOURCE = "data/sample_handbook.md"
+DEFAULT_SOURCE = "data/lantern_bay_guest_guide.md"
 
 DEMO_ERRORS = {
     "missing": {"source": "data/does_not_exist.md"},
