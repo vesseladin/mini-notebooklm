@@ -2,6 +2,12 @@
 
 > Status: working prototype. Retrieval, validation, saving and the four error cases are tested offline, and real API runs on the demo questions and a few others gave correct, validated answers. No open items.
 
+## Team
+- **Vessela Dinslage:** backend, retrieval, validation, README and repository.
+- **Alex Dragon:** prompt, Captain Pip interface, user experience and demo.
+
+Built for an Ironhack mini AI creator project. The work split is in [docs/work_agreement.md](docs/work_agreement.md).
+
 ## Purpose and audience
 Answer questions from one official document, with citations, so newcomers do not have to guess.
 Audience: first-time cruise passengers.
