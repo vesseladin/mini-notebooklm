@@ -28,6 +28,19 @@ def quote_in_section(quote: str, section_text: str) -> bool:
     A quote may join passages with an ellipsis ("..." or "…"). Then every part must appear
     in the section, in the same order, and no part may be trivially short.
     """
+    # Second try: a model often flattens a bullet list into one sentence and drops the "- " marks.
+    return _match(quote, section_text) or _match(_drop_list_marks(quote), _drop_list_marks(section_text))
+
+
+_LIST_MARK = re.compile(r"(?m)^[ \t]*(?:[-*•]|\d+[.)])[ \t]+")
+
+
+def _drop_list_marks(text: str) -> str:
+    """Remove bullet and number marks at the start of a line (words are not touched)."""
+    return _LIST_MARK.sub("", text)
+
+
+def _match(quote: str, section_text: str) -> bool:
     section = normalize(section_text)
     # Punctuation at the edges of a part is ignored: a quote may stop mid-sentence and end with a period.
     parts = [normalize(p).strip(" .,;:") for p in re.split(r"\.\.\.|…", quote)]

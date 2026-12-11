@@ -1,0 +1,24 @@
+# Fallback test questions written by Sella while waiting for Alex's 18. Same format as retrieval_cases.csv.
+# expected = heading numbers of the guide sections that should be retrieved or cited. answerable = no means the app should say "not covered".
+# Run: python eval/run_batch.py --cases eval/extra_cases.csv --out eval/batch_results_extra.md
+id,question,expected,note,answerable
+x-documents,What documents do I need to bring to the terminal?,2,,
+x-checkin,Do I have to check in online before I arrive?,3,,
+x-arrive,What time should I arrive at the terminal?,3|4|11,The arrival window is explained in the online check-in section,
+x-liquids,Can I bring a bottle of wine in my bag?,10,Section on drinks,
+x-tags,How do I label my suitcase?,6,,
+x-cabin-ready,When can I get into my cabin?,8|11,,
+x-allergy,I have a nut allergy. Who do I tell?,14,,
+x-drill,Do I have to go to the safety drill?,17,,
+x-wifi,How much does Wi-Fi cost?,16,,
+x-medication,Can I bring my medication on board?,18,,
+x-wheelchair,I use a wheelchair. Can I get on the ship?,18,,
+x-ports,Do I need my passport when I go ashore?,19|2,,
+x-leaving,When do I have to leave the cabin on the last morning?,20,,
+x-help,Who do I call if I lose my bags?,21|7,KNOWN MISS: the guide says go to Guest Services if bags have not arrived; the model said not covered,
+x-card,What is the Lantern Card for?,15,,
+x-service,Is the service charge optional?,16,,
+x-trap-spa,What time does the spa open on boarding day?,,Trap: guide does not give spa hours,no
+x-trap-kids,Is there a kids' club for toddlers?,,Trap: not covered,no
+x-trap-pets,Can I bring my dog?,,Trap: not covered,no
+x-trap-refund,Can I get my money back if I miss the ship?,,Trap: refunds are not covered. The model answered No from the missed-ship rule (own expense to the next port): an inference the guide does not state,no
