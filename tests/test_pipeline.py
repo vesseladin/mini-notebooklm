@@ -15,7 +15,7 @@ from output_validator import OutputFormatError, parse_and_validate  # noqa: E402
 from retriever import rank_sections, select_context  # noqa: E402
 from source_loader import SourceEmptyError, SourceMissingError, load_source, split_sections  # noqa: E402
 
-SAMPLE = ROOT / "data" / "sample_handbook.md"
+SAMPLE = ROOT / "tests" / "fixtures" / "sample_handbook.md"
 
 
 class LoaderTests(unittest.TestCase):

@@ -1,6 +1,6 @@
-# Acme Studio Employee Handbook (FICTIONAL SAMPLE - replace with your real source)
+# Acme Studio Employee Handbook (TEST FIXTURE ONLY - not the project source)
 
-This is a synthetic placeholder so the pipeline can be tested before you choose the real source.
+This is a tiny synthetic file used only by the automatic tests. The project source is data/lovebyte_guest_guide.md.
 
 ## Welcome
 Welcome to Acme Studio. In your first week you will meet your onboarding buddy, set up your laptop and complete the security training. Your manager will schedule a check-in at the end of week one.
