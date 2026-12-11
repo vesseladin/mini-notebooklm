@@ -74,7 +74,7 @@ def rank_sections(question: str, sections: list) -> list:
     return sorted(ranked, key=lambda x: x[1], reverse=True)
 
 
-def select_context(question, sections, source_text, mode="auto", k=4) -> ContextSelection:
+def select_context(question, sections, source_text, mode="auto", k=5) -> ContextSelection:
     """Choose which sections go to the LLM and record why."""
     size = len(source_text)
     if mode == "auto":

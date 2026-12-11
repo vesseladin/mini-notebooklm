@@ -37,11 +37,11 @@ The best habit is to complete online check-in the same week you book, while you 
 
 ## 4. Arriving at the terminal
 
-Harbor Terminal is a short taxi ride from the city centre. Parking is available beside the terminal and costs 14 dollars per day, paid when you collect your car at the end of the cruise. A free shuttle runs from the main train station every 20 minutes between 9:30 a.m. and 2:30 p.m. on boarding day.
+Harbor Terminal is a short taxi ride from the city center. Parking is available beside the terminal and costs 14 dollars per day, paid when you collect your car at the end of the cruise. A free shuttle runs from the main train station every 20 minutes between 9:30 a.m. and 2:30 p.m. on boarding day.
 
 When you arrive, follow these steps in order:
 
-1. Hand your checked bags to a porter at the kerb. Porters are available from 10:30 a.m. Each bag needs a luggage tag, which we explain in the luggage section below.
+1. Hand your checked bags to a porter at the curb. Porters are available from 10:30 a.m. Each bag needs a luggage tag, which we explain in the luggage section below.
 2. Enter the terminal and go through the security checkpoint with your carry-on bag, much like at an airport.
 3. Go to the check-in desk with your passport and boarding pass.
 4. Have your photo taken. This is used to verify your identity every time you board the ship.
@@ -51,15 +51,15 @@ Boarding opens at 11:00 a.m. Most guests are on board within 40 minutes of arriv
 
 ## 5. Your carry-on bag
 
-Your carry-on bag stays with you from the moment you leave home until your cabin is ready. It is the most important bag you pack, because your checked bags will not reach your cabin until late afternoon.
+Your carry-on bag stays with you from the moment you leave home until your cabin is ready. It is the most important bag you pack, because your checked bags will not reach your cabin until later in the afternoon.
 
-Each guest may bring one carry-on bag and one personal item, such as a handbag or small backpack. The carry-on bag may weigh up to 10 kilograms (22 pounds) and measure no more than 55 by 40 by 23 centimetres. The personal item must fit under a seat.
+Each guest may bring one carry-on bag and one personal item, such as a handbag or small backpack. The carry-on bag may weigh up to 10 kilograms (22 pounds) and measure no more than 55 by 40 by 23 centimeters. The personal item must fit under a seat.
 
 Pack these items in your carry-on, not in your checked luggage:
 
 - Passports, boarding pass, wallet, and phone.
 - All medication, in original packaging, plus a copy of any prescription.
-- Valuables such as jewellery, cameras, and laptops.
+- Valuables such as jewelry, cameras, and laptops.
 - A swimsuit and a light change of clothes, so you can use the pool while you wait for your bags.
 - Sunscreen, sunglasses, and a hat.
 - Phone chargers and a travel adapter for the cabin sockets.
@@ -67,19 +67,19 @@ Pack these items in your carry-on, not in your checked luggage:
 
 The cabin sockets are standard 220-volt outlets with two round pins, and each cabin also has two USB ports. A travel adapter is on sale at Guest Services if you forget one.
 
-Baby items, including formula and sterilised bottles, may go in your carry-on in reasonable quantities. Security staff may ask you to taste or open them.
+Baby items, including formula and sterilized bottles, may go in your carry-on in reasonable quantities. Security staff may ask you to taste or open them.
 
 ## 6. Checked luggage and luggage tags
 
-Each guest may check up to two bags, each weighing no more than 23 kilograms (50 pounds). Bags over this weight will be turned away at the kerb, because porters lift every bag by hand. A third bag is allowed for a fee of 40 dollars, payable at the kerb.
+Each guest may check up to two bags, each weighing no more than 23 kilograms (50 pounds). Bags over this weight will be turned away at the curb, because porters lift every bag by hand. A third bag is allowed for a fee of 40 dollars, payable at the curb.
 
-Before you travel, print your luggage tags from your online booking. Each tag shows your name, cabin number, and sailing date. Attach one to the handle of every bag. If you did not print tags, free paper tags are available at the kerb, and a porter will help you write your cabin number clearly.
+Before you travel, print your luggage tags from your online booking. Each tag shows your name, cabin number, and sailing date. Attach one to the handle of every bag. If you did not print tags, free paper tags are available at the curb, and a porter will help you write your cabin number clearly.
 
 Do not lock your bags with locks that need a key. Security officers may have to open a bag for inspection. Combination locks that follow international luggage standards are fine.
 
-Mark your bag in a way that makes it easy to recognise, for example with a coloured ribbon. Hundreds of black suitcases arrive in the same hour, and a ribbon saves you a long search later in the evening.
+Mark your bag in a way that makes it easy to recognize, for example with a colored ribbon. Hundreds of black suitcases arrive in the same hour, and a ribbon saves you a long search later in the evening.
 
-Remember that a bag handed over at the kerb will not be in your cabin when you first arrive. The next section explains when it will be delivered.
+Remember that a bag handed over at the curb will not be in your cabin when you first arrive. The next section explains when it will be delivered.
 
 ## 7. When your luggage reaches the cabin
 
@@ -87,7 +87,7 @@ Bags handed to porters are screened before they go on board. For security reason
 
 Crew then deliver the bags to cabin doors in deck order. Most guests receive their bags between 3:00 p.m. and 6:30 p.m. Bags are left outside the cabin door. They are never taken into a cabin if you are not there, so check the corridor if you do not see them.
 
-If your bags have not arrived by 7:00 p.m., go to Guest Services on Deck 5. Bring your luggage claim receipt and your cabin number. The team will trace the bags and tell you roughly when to expect them. Bags that arrive late are almost always missing a tag.
+If your bags have not arrived by 7:00 p.m., go to Guest Services on Deck 5. Bring your luggage claim receipt and your cabin number. The team will trace the bags and tell you roughly when to expect them.
 
 If a tag is damaged or has fallen off, tell Guest Services as early as you can. Untagged bags are collected in a secure room on Deck 3, where you can identify yours.
 
@@ -118,7 +118,7 @@ Not allowed:
 - Candles, incense, and anything that burns.
 - Drones, hoverboards, and e-scooters.
 - Power strips with surge protection. Plain extension cords without surge protection are allowed, up to one per cabin.
-- Weapons of any kind, including pocket knives with blades over 6 centimetres, fireworks, and flammable liquids.
+- Weapons of any kind, including pocket knives with blades over 6 centimeters, fireworks, and flammable liquids.
 - Bottles of spirits and beer, as explained in the next section.
 
 Allowed, though some guests are surprised:
@@ -133,11 +133,11 @@ If you are not sure whether an item is allowed, ask Guest Care before you pack. 
 
 ## 10. Bringing drinks on board
 
-You may bring one 750 millilitre bottle of wine or champagne per adult guest on boarding day. Guests must be 21 or older. Put the bottle in your carry-on bag, because bottles in checked bags are not allowed. If you drink your bottle in one of our restaurants or bars, a corkage fee of 18 dollars applies. There is no charge to drink it in your cabin or on your balcony.
+You may bring one 750 milliliter bottle of wine or champagne per adult guest on boarding day. Guests must be 21 or older. Put the bottle in your carry-on bag, because bottles in checked bags are not allowed. If you drink your bottle in one of our restaurants or bars, a corkage fee of 18 dollars applies. There is no charge to drink it in your cabin or on your balcony.
 
-All other alcohol is held for safekeeping. This includes spirits, beer, and any additional bottles of wine. Security officers collect these items at the gangway and give you a receipt. The items are delivered to your cabin on the last evening of the cruise, so that you can pack them for the trip home. They are not available during the cruise.
+All other alcohol is held for safekeeping. This includes spirits, beer, and any additional bottles of wine. Security officers collect these items at the security checkpoint and give you a receipt. The items are delivered to your cabin on the last evening of the cruise, so that you can pack them for the trip home. They are not available during the cruise.
 
-You may bring sealed non-alcoholic drinks on board. Each cabin may bring up to 12 cans or bottles, and no single bottle may be larger than one litre. Drinks in open containers are not allowed. Small amounts of powdered drink mix and tea bags are fine.
+You may bring sealed non-alcoholic drinks on board. Each cabin may bring up to 12 cans or bottles, and no single bottle may be larger than one liter. Drinks in open containers are not allowed. Small amounts of powdered drink mix and tea bags are fine.
 
 Water fountains are on every deck, and filtered water is free at all venues, so you will not need to buy bottled water on board. Bring a refillable bottle and save yourself the cost.
 
@@ -147,7 +147,7 @@ Please do not try to hide extra bottles in your luggage. Bags are screened, and 
 
 Here is a typical boarding day, so you know what to expect.
 
-- 10:30 a.m. Porters begin accepting checked bags at the kerb.
+- 10:30 a.m. Porters begin accepting checked bags at the curb.
 - 11:00 a.m. Boarding opens. Guests are admitted by arrival window.
 - 11:30 a.m. The Harbor Market buffet and the Pool Grill open. The Beanline Coffee Bar has been open since 10:00 a.m.
 - 1:30 p.m. Cabins are ready, and loading of checked bags begins.
@@ -164,7 +164,7 @@ The gangway closes at 3:30 p.m., which is ninety minutes before the ship sails. 
 
 ## 12. Eating and drinking on boarding day
 
-Most venues are not yet open when the first guests step on board, so here is what to expect.
+Some venues open later in the morning, so here is what to expect on boarding day.
 
 **Beanline Coffee Bar (Deck 4)** opens at 10:00 a.m. on boarding day. Drip coffee and tea are included in your fare. Espresso drinks, such as lattes and cappuccinos, cost 4.50 dollars each.
 
@@ -178,7 +178,7 @@ Most venues are not yet open when the first guests step on board, so here is wha
 
 Specialty drinks, such as cocktails, soda, and wine by the glass, are not included. They are charged to your Lantern Card at the bars. The Pool Bar opens at noon on boarding day.
 
-If you are very hungry before 11:30 a.m., the cheapest option is the Beanline Coffee Bar, which also sells pastries for 3 dollars.
+If you are hungry before 11:30 a.m., the Beanline Coffee Bar is the only venue serving food, and it sells pastries for 3 dollars. The lemonade and iced tea stations are free at any hour.
 
 ## 13. Dining during the week
 
@@ -196,7 +196,7 @@ The dress code in the evening is relaxed. Shorts, swimwear, and flip-flops are n
 
 Please tell us about any allergy or special diet when you book, or at least 14 days before sailing. You can do this online, or by calling Guest Care. Our kitchens can prepare vegetarian, vegan, gluten-free, dairy-free, kosher-style, and halal-style meals, as well as meals for guests with nut allergies.
 
-When you board, introduce yourself to the head waiter in the Grand Salon on the first evening. They will confirm your needs, and the same waiter will look after you for the week. If you chose flexible dining, ask for the head waiter at the entrance.
+When you board, introduce yourself to the head waiter in the Grand Salon on the first evening. They will confirm your needs. If you chose set dining, the same waiter will look after you for the week. If you chose flexible dining, ask for the head waiter at the entrance each evening.
 
 In Harbor Market and the Pool Grill, allergens are listed on signs next to each dish, and a chef is on duty at every station who can answer questions. If you have a severe allergy, please speak to a chef before you eat, even if the dish looks safe.
 
@@ -260,21 +260,21 @@ The all-aboard time is always at least 45 minutes before the ship's sailing time
 
 When you leave the ship, scan your Lantern Card at the gangway and take photo identification and a small amount of local currency. Carry a copy of your passport, and leave the original in the cabin safe, unless the local rules require you to carry it.
 
-Guests who miss the ship are responsible for travelling to the next port at their own expense. The crew will keep your belongings safe at Guest Services. This is the most costly mistake a guest can make, so set an alarm on your phone.
+Guests who miss the ship are responsible for traveling to the next port at their own expense. The crew will keep your belongings safe at Guest Services. This is the most costly mistake a guest can make, so set an alarm on your phone.
 
 If you book a tour through our Tour Desk on Deck 5, the ship will wait for the tour if it is late. This does not apply to tours that you arrange on your own.
 
-A free shuttle runs from the port to the town centre in most ports. Its times are shown on the Daily Planner.
+A free shuttle runs from the port to the town center in most ports. Its times are shown on the Daily Planner.
 
 ## 20. Leaving the ship at the end
 
 The last night of the cruise is a busy one. The cruise ends on the following Saturday morning at Harbor Terminal.
 
-On the last evening, you will find luggage tags in your cabin, colour coded by departure time. Attach the tags to your bags and put the bags outside your cabin door by 10:00 p.m. Crew will collect them overnight and place them in the terminal, where you collect them after leaving the ship. Keep your documents, medication, and valuables in your carry-on bag, because you will not see your checked bags again until the terminal.
+On the last evening, you will find luggage tags in your cabin, color coded by departure time. Attach the tags to your bags and put the bags outside your cabin door by 10:00 p.m. Crew will collect them overnight and place them in the terminal, where you collect them after leaving the ship. Keep your documents, medication, and valuables in your carry-on bag, because you will not see your checked bags again until the terminal.
 
 Any alcohol that was held for safekeeping at the start of the cruise is delivered to your cabin on the last evening.
 
-You must leave your cabin by 8:00 a.m. on the last morning. Breakfast is served in Harbor Market from 6:30 a.m. The Grand Salon is closed for breakfast on the last day. Guests leave the ship in colour groups, starting from 7:30 a.m. Guests who prefer to carry their own bags can leave early, from 7:00 a.m., through a separate exit.
+You must leave your cabin by 8:00 a.m. on the last morning. Breakfast is served in Harbor Market from 6:30 a.m. The Grand Salon is closed for breakfast on the last day. Guests leave the ship in color groups, starting from 7:30 a.m. Guests who prefer to carry their own bags can leave early, from 7:00 a.m., through a separate exit.
 
 Settle your account before you leave. The final bill appears on your cabin television on the last evening, and is charged to your registered card. If you need to see a printed copy, ask Guest Services.
 
