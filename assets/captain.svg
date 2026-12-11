@@ -1,0 +1,13 @@
+<svg viewBox="0 0 1218 1292" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<g class="signals" fill="#76ffff">
+<circle cx="363" cy="472" r="10"/><circle cx="369" cy="492" r="10"/>
+<circle cx="687" cy="405" r="10"/><circle cx="693" cy="425" r="10"/><circle cx="692" cy="445" r="10"/>
+<path stroke="#78ffff" stroke-width="9" stroke-linecap="round" fill="none" d="M336 382Q329 405 333 427M678 334Q703 352 711 374"/>
+</g>
+<g transform="translate(551 600) rotate(-12)">
+<g class="servo">
+<path d="M-94 -10 Q0 8 99 -10 Q64 27 0 28 Q-66 26 -94 -10Z" fill="#321b19"/>
+<path d="M-70 -4Q0 9 70 -4L54 6Q0 15 -54 6Z" fill="#fff1d2"/>
+<path d="M-79 2 Q-4 58 80 2 Q12 76 -79 2Z" fill="#b96349"/>
+<path d="M-76 6Q-6 55 76 6" fill="none" stroke="#f2bc83" stroke-width="4"/>
+</g></g></svg>
