@@ -9,14 +9,14 @@ Audience: first-time cruise passengers.
 ## Required decisions
 | Decision | Answer |
 |---|---|
-| Source | `data/lovebyte_guest_guide.md`: a fictional guest guide for "LoveByte Cruises", written by us in original wording, so there is no licensing issue. 25,618 characters, about 6,400 tokens, 21 numbered sections (see "Source description") |
+| Source | `data/lovebyte_guest_guide.md`: a fictional guest guide for "LoveByte Cruises", written by us in original wording, so there is no licensing issue. 25,783 characters, about 6,400 tokens, 21 numbered sections (see "Source description") |
 | Question or content task | Answer a passenger's question using only the source |
 | Audience | First-time cruise passengers: no prior knowledge, plain language, no legal vocabulary |
 | Content artifact | Answer card: a plain-language answer, the supporting quotes with section ids, and a "not covered" note when the source is silent |
 | Output format | JSON validated in Python (`answerable`, `answer`, `citations`, `not_covered`), saved as markdown + JSON in `output/` |
 | LLM provider and model | OpenAI, `gpt-4o-mini` by default (`OPENAI_MODEL` to change). OpenAI's models page lists it as deprecated, so set `OPENAI_MODEL` to a current model if it stops working. Only this model was used; no second model was compared. |
 | Context method | Automatic: direct injection if the cleaned source is at most 24,000 characters (about 6k tokens), otherwise keyword retrieval of the top-ranked sections |
-| Why this context method fits one source | The guide is 25,618 characters (about 6,400 tokens), just over the 24,000-character limit, so the app uses retrieval. For the three demo questions the top 5 sections are about 6,100 to 6,400 characters, roughly a quarter of the source, so each question sends about a quarter of the tokens. Several questions need more than one section (for example luggage delivery uses sections 7 and 11), and a correct section can sit right at the cutoff when the wording differs from the guide, which is why we keep the top 5 and not the top 1 or 4. Time, measured on real runs: 2.9 to 4.0 seconds per question when the answer is one fact, and 5.4 to 6.8 seconds for the food question, whose answer lists several venues. Loading, retrieval and prompt building take about 0.15 seconds of that; the rest is the model call. Cost, estimated (token counts were not measured): about 2,000 input tokens and under 100 output tokens at the listed gpt-4o-mini price of 0.15 dollars per million input tokens and 0.60 dollars per million output tokens, which is about 0.03 cents per question. Sending the whole guide would use about three times the input tokens. |
+| Why this context method fits one source | The guide is 25,783 characters (about 6,400 tokens), just over the 24,000-character limit, so the app uses retrieval. For the three demo questions the top 5 sections are about 6,100 to 6,400 characters, roughly a quarter of the source, so each question sends about a quarter of the tokens. Several questions need more than one section (for example luggage delivery uses sections 7 and 11), and a correct section can sit right at the cutoff when the wording differs from the guide, which is why we keep the top 5 and not the top 1 or 4. Time, measured on real runs: 2.9 to 4.0 seconds per question when the answer is one fact, and 5.4 to 6.8 seconds for the food question, whose answer lists several venues. Loading, retrieval and prompt building take about 0.15 seconds of that; the rest is the model call. Cost, estimated (token counts were not measured): about 2,000 input tokens and under 100 output tokens at the listed gpt-4o-mini price of 0.15 dollars per million input tokens and 0.60 dollars per million output tokens, which is about 0.03 cents per question. Sending the whole guide would use about three times the input tokens. |
 | One known limitation | Keyword retrieval can miss a paraphrased question and wrongly report "not covered". Next: embeddings or a hybrid search |
 
 ## Source description
@@ -25,7 +25,7 @@ Audience: first-time cruise passengers.
 **Why fictional:** we first looked at real cruise-line pages, but their terms do not clearly allow reuse, and the pages were too small or did not cover our questions. Fictional data can be "garbage in, garbage out" if it is not checked, so every fact must be reviewed by both of us and matched to the test questions in `eval/test_questions.md`. TODO: confirm this review is done before the demo.
 
 **Size and structure** (from `inspect_source`):
-- 25,618 characters, 4,649 words, about 6,400 tokens
+- 25,783 characters, 4,668 words, about 6,400 tokens
 - 22 sections after splitting: a title plus 21 numbered sections (S02 to S22), each about 1,000 to 1,400 characters, with markdown headings so citations name a real section
 - Topics: documents, online check-in, terminal arrival, carry-on bag, checked luggage and delivery, banned items, drinks, boarding-day timeline, food and dining, allergies, onboard card and billing, Wi-Fi, safety drill, health and accessibility, ports, disembarkation, contacts
 
