@@ -15,6 +15,9 @@ def normalize(text: str) -> str:
     quotes the words and leaves out the formatting marks.
     """
     text = text.replace("‘", "'").replace("’", "'").replace("“", '"').replace("”", '"')
+    # A model's JSON reply often turns "double quotes" inside a quote into 'single quotes'.
+    # Quote marks are punctuation, so they count as the same mark; the words still must match.
+    text = text.replace('"', "'")
     text = re.sub(r"\*\*|__|`", "", text)
     return " ".join(text.split())
 
@@ -85,6 +88,13 @@ def parse_and_validate(raw: str, selected_sections: list) -> dict:
     for i, cit in enumerate(data["citations"], start=1):
         sid = cit.get("section_id") if isinstance(cit, dict) else None
         quote = cit.get("quote") if isinstance(cit, dict) else None
+        if quote and (sid not in by_id or not quote_in_section(quote, by_id[sid])):
+            # The model sometimes labels a real quote with the wrong id (it reads the heading
+            # number "12." as "S12"). If the quote is word for word in exactly one of the
+            # sections we sent, the evidence is real: correct the label to where it really is.
+            where = [other for other, text in by_id.items() if quote_in_section(quote, text)]
+            if len(where) == 1:
+                cit["section_id"] = sid = where[0]
         if sid not in by_id:
             problems.append(f"citation {i} points to a section that was not provided ({sid})")
         elif not quote or not quote_in_section(quote, by_id[sid]):

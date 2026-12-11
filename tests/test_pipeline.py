@@ -1,4 +1,5 @@
 """Offline tests: no API key and no network needed. Run: python -m unittest discover -s tests"""
+import json
 import sys
 import tempfile
 import unittest
@@ -114,6 +115,39 @@ class QuoteMarkdownTests(unittest.TestCase):
     def test_invented_quote_is_still_rejected(self):
         with self.assertRaises(OutputFormatError):
             parse_and_validate(self._reply("Beanline Coffee Bar closes at 6:00 p.m."), self.sections)
+
+    def test_wrong_section_label_is_corrected_when_the_quote_is_in_exactly_one_section(self):
+        from source_loader import Section
+        sections = [Section("S12", "11. Timeline", "Porters begin at 10:30 a.m."),
+                    Section("S13", "12. Eating", "Lemonade stations are on Decks 9 and 10.")]
+        for wrong in ("S12", "S99"):
+            reply = json.dumps({"answerable": True, "answer": "x", "not_covered": "",
+                                "citations": [{"section_id": wrong, "quote": "Lemonade stations are on Decks 9 and 10."}]})
+            result = parse_and_validate(reply, sections)
+            self.assertEqual(result["citations"][0]["section_id"], "S13")
+
+    def test_wrong_label_is_still_rejected_when_the_quote_is_nowhere_or_in_two_sections(self):
+        from source_loader import Section
+        sections = [Section("S12", "A", "Both sections say this exact sentence."),
+                    Section("S13", "B", "Both sections say this exact sentence.")]
+        for quote, wrong in (("A sentence that is in no section at all.", "S12"),
+                             ("Both sections say this exact sentence.", "S99")):
+            reply = json.dumps({"answerable": True, "answer": "x", "not_covered": "",
+                                "citations": [{"section_id": wrong, "quote": quote}]})
+            with self.assertRaises(OutputFormatError):
+                parse_and_validate(reply, sections)
+
+    def test_single_and_double_quote_marks_inside_a_quote_are_the_same(self):
+        from source_loader import Section
+        sections = [Section("S01", "T", 'Twice a week we have a "smart evening", which means collared shirts or dresses.')]
+        quote = "Twice a week we have a 'smart evening', which means collared shirts or dresses."
+        self.assertTrue(parse_and_validate(self._reply(quote), sections)["answerable"])
+
+    def test_changed_words_inside_quote_marks_are_still_rejected(self):
+        from source_loader import Section
+        sections = [Section("S01", "T", 'Twice a week we have a "smart evening", which means collared shirts or dresses.')]
+        with self.assertRaises(OutputFormatError):
+            parse_and_validate(self._reply("Twice a week we have a 'formal evening', which means collared shirts or dresses."), sections)
 
     def test_quote_that_flattens_a_bullet_list_is_accepted(self):
         from source_loader import Section
