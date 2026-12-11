@@ -1,27 +1,27 @@
 # Demo script (5 minutes max)
 
-Rule from the instructor: two slides at most, then spend the rest of the time on the live product. Both partners speak. Rehearse once with a timer.
+Rule for our slot: one slide only, then the live product. Both partners speak. Rehearse twice with a timer.
 
-## Slides (about 30 seconds in total)
+## The one slide (about 30 seconds)
+Keep it to a title and six short lines. Everything else goes in the live demo and the README.
 
-**Slide 1: title**
-- Project name, both names
-- One-liner: "A cruise-line guide you can trust: every answer quotes the official source, and when the source is silent, it says so."
+**Title:** Pip, a cruise concierge for first-time passengers. Both names.
+**One-liner:** "Every answer quotes the official guide, and when the guide is silent, it says so."
 
-**Slide 2: decisions** (short lines, not necessarily a table)
-- Source: Lantern Bay guest guide, a fictional cruise guide we wrote (25,634 characters, about 6,400 tokens, 21 sections)
-- Task: answer a passenger's question
-- Audience: first-time cruise passengers, plain language
+- Source: Lantern Bay guest guide, a fictional guide we wrote (25,634 characters, 21 sections)
+- Task and audience: answer a first-time passenger's question in plain language
 - Output: answer card (answer, evidence quotes, "not covered" note), saved as `.md` and `.json`
-- Context: keyword retrieval of the top 5 sections, about a quarter of the guide per question (the guide is just over our 24,000-character direct-injection limit)
+- Context: keyword retrieval of the top 5 sections, not the whole guide (it is just over our 24,000-character limit for direct injection)
 - Model: `gpt-4o-mini`, 3 to 6 seconds and about 0.03 cents per question
 - Limitation: keyword search misses words the guide never uses ("keycard" vs "Lantern Card"). Next: embeddings
+
+If asked about a detail that is not on the slide, answer from the README decisions table.
 
 ## Live demo (about 4 minutes)
 
 | Time | Who | What to show | What to say |
 |---|---|---|---|
-| 0:00 to 0:30 | A | The two slides | Source, task, audience, output, context method |
+| 0:00 to 0:30 | A | The one slide | Source, task, audience, output, context method |
 | 0:30 to 1:15 | B | `python app.py --question "..." --show-prompt` | The question, the selected sections (ids and scores), the prompt: role, task, audience, format |
 | 1:15 to 2:00 | B | The saved file in `output/` | The answer with its quotes next to the source text. Python checked that each quote appears word for word in the cited section |
 | 2:00 to 3:00 | A | Trap question in the app, with the ChatGPT results from the table below on hand | The app returns "not covered" and shows what it read. Be honest about ChatGPT: it also declined when it had no guide, and it got this right when the guide was pasted in. What the app adds: no copy-paste, quotes that Python checks word for word, a saved evidence file, and a simple screen for a passenger |
