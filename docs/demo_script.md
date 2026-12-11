@@ -14,7 +14,7 @@ Rule from the instructor: two slides at most, then spend the rest of the time on
 - Audience: first-time cruise passengers, plain language
 - Output: answer card (answer, evidence quotes, "not covered" note), saved as `.md` and `.json`
 - Context: keyword retrieval of the top 5 sections, about a quarter of the guide per question (the guide is just over our 24,000-character direct-injection limit)
-- Model: `gpt-4o-mini`, about 3.6 s and about 0.03 cents per question
+- Model: `gpt-4o-mini`, 3 to 6 seconds and about 0.03 cents per question
 - Limitation: keyword search misses words the guide never uses ("keycard" vs "Lantern Card"). Next: embeddings
 
 ## Live demo (about 4 minutes)
@@ -32,7 +32,7 @@ Rule from the instructor: two slides at most, then spend the rest of the time on
 ## Questions to prepare
 These are Alex's three demo questions. Run each once before the demo and note the real result.
 - **Ordinary question 1 (interpretation):** "I've checked my suitcase at the terminal. Will it be in my cabin at 1pm?" Expected: no, bags are delivered between 3:00 and 6:30 p.m. Evidence from section 7. Checked with the real API: correct.
-- **Ordinary question 2 (facts):** "I'm hungry! Where can I get something to eat and when do those places open?" Expected: the Beanline Coffee Bar from 10:00 a.m., the Harbor Market and the Pool Grill from 11:30 a.m. Evidence from section 12. TODO: run once with the real API and note the result.
+- **Ordinary question 2 (facts):** "I'm hungry! Where can I get something to eat and when do those places open?" Expected: the Beanline Coffee Bar from 10:00 a.m., the Harbor Market and the Pool Grill from 11:30 a.m. Evidence from section 12. Checked with the real API: correct, with four quotes from section 12 (the answer takes about 6 seconds because it lists several venues).
 - **Trap question (hallucination):** "What time does the Pool Grill close on boarding day?" Expected: not covered, because the guide gives only the opening time. Checked with the real API: correct. TODO: note what ChatGPT answers without the guide.
 
 ## What to have open

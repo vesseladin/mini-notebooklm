@@ -1,6 +1,6 @@
 # Mini NotebookLM: one-source question answering
 
-> Status: working prototype. Retrieval, validation, saving and the four error cases are tested offline, and three real API runs gave correct answers. Items marked TODO are still open.
+> Status: working prototype. Retrieval, validation, saving and the four error cases are tested offline, and real API runs on the demo questions and a few others gave correct, validated answers. Items marked TODO are still open.
 
 ## Purpose and audience
 Answer questions from one official document, with citations, so newcomers do not have to guess.
@@ -14,9 +14,9 @@ Audience: first-time cruise passengers.
 | Audience | First-time cruise passengers: no prior knowledge, plain language, no legal vocabulary |
 | Content artifact | Answer card: a plain-language answer, the supporting quotes with section ids, and a "not covered" note when the source is silent |
 | Output format | JSON validated in Python (`answerable`, `answer`, `citations`, `not_covered`), saved as markdown + JSON in `output/` |
-| LLM provider and model | OpenAI, `gpt-4o-mini` by default (`OPENAI_MODEL` to change). OpenAI's models page lists it as deprecated, so set `OPENAI_MODEL` to a current model if it stops working. TODO: note which second model was compared, if any |
+| LLM provider and model | OpenAI, `gpt-4o-mini` by default (`OPENAI_MODEL` to change). OpenAI's models page lists it as deprecated, so set `OPENAI_MODEL` to a current model if it stops working. Only this model was used; no second model was compared. |
 | Context method | Automatic: direct injection if the cleaned source is at most 24,000 characters (about 6k tokens), otherwise keyword retrieval of the top-ranked sections |
-| Why this context method fits one source | The guide is 25,634 characters (about 6,400 tokens), just over the 24,000-character limit, so the app uses retrieval. For the three demo questions the top 5 sections are about 6,100 to 6,400 characters, roughly a quarter of the source, so each question sends about a quarter of the tokens. Several questions need more than one section (for example luggage delivery uses sections 7 and 11), and a correct section can sit right at the cutoff when the wording differs from the guide, which is why we keep the top 5 and not the top 1 or 4. Time, measured on one real run: about 3.6 seconds per question end to end, of which loading, retrieval and prompt building take about 0.15 seconds and the model call about 3.5 seconds. Cost, estimated (token counts were not measured): about 2,000 input tokens and under 100 output tokens at the listed gpt-4o-mini price of 0.15 dollars per million input tokens and 0.60 dollars per million output tokens, which is about 0.03 cents per question. Sending the whole guide would use about three times the input tokens. TODO: repeat the timing a few times for a range |
+| Why this context method fits one source | The guide is 25,634 characters (about 6,400 tokens), just over the 24,000-character limit, so the app uses retrieval. For the three demo questions the top 5 sections are about 6,100 to 6,400 characters, roughly a quarter of the source, so each question sends about a quarter of the tokens. Several questions need more than one section (for example luggage delivery uses sections 7 and 11), and a correct section can sit right at the cutoff when the wording differs from the guide, which is why we keep the top 5 and not the top 1 or 4. Time, measured on real runs: 2.9 to 4.0 seconds per question when the answer is one fact, and 5.4 to 6.8 seconds for the food question, whose answer lists several venues. Loading, retrieval and prompt building take about 0.15 seconds of that; the rest is the model call. Cost, estimated (token counts were not measured): about 2,000 input tokens and under 100 output tokens at the listed gpt-4o-mini price of 0.15 dollars per million input tokens and 0.60 dollars per million output tokens, which is about 0.03 cents per question. Sending the whole guide would use about three times the input tokens. |
 | One known limitation | Keyword retrieval can miss a paraphrased question and wrongly report "not covered". Next: embeddings or a hybrid search |
 
 ## Source description
@@ -78,16 +78,16 @@ Run the offline tests: `python -m unittest discover -s tests`
 **Main limitation: keyword retrieval depends on the guide's own words.** What we saw with `eval/check_retrieval.py`:
 - "How do I get a refund for a lost keycard?" does not find the Lantern Card section, because the guide never says "keycard". The section ranks 17th.
 - A correct section can sit right at the cutoff. The luggage delivery section ranks 4th for the suitcase question, which is why we keep the top 5.
-- A question the guide cannot answer ("Can I smoke on the balcony?") still pulls in an unrelated section, because retrieval cannot tell that nothing is relevant. The model then has to say "not covered" on its own. In the real Pool Grill trap run it did, but this rests on the prompt and the model, not on the retrieval step. TODO: run the smoking question with the real API to confirm.
+- A question the guide cannot answer ("Can I smoke on the balcony?") still pulls in an unrelated section, because retrieval cannot tell that nothing is relevant. The model then has to say "not covered" on its own. In the real runs for the Pool Grill trap and the smoking question it did, but this rests on the prompt and the model, not on the retrieval step.
 
 We reduced the problem with plural handling, a small synonym list (luggage, suitcase and bag; food, eat and hungry; and similar) and a top 5 cutoff. The synonym list only covers words we thought of.
 
 **Next improvement:** embedding-based retrieval, or a hybrid of embeddings and keywords, so that "keycard" finds "Lantern Card" without a hand-made list.
 
 **Smaller limitations:**
-- Quote checking proves the quote exists in the cited section, not that it supports the claim.
+- Quote checking proves the quote exists in the cited section, not that it supports the claim. The check ignores bold marks and punctuation at the edges of a quote, and accepts a quote that joins parts with an ellipsis only if every part is in the section, in order. We added this after the model's correct quotes for the food question were rejected for formatting.
 - Section splitting depends on headings. A source without headings would need smarter chunking.
-- Cost and time figures come from one run and an estimate of tokens.
+- The cost figure is an estimate, because token counts were not measured.
 
 ## Project layout
 `app.py` entry point and CLI, `source_loader.py` load/clean/split, `retriever.py` context selection, `prompt_builder.py` prompt template, `llm_client.py` OpenAI call and mocks, `output_validator.py` format and quote checks, `output_writer.py` saving, `data/` source, `output/` results, `eval/` test questions, `docs/` demo and planning notes.
