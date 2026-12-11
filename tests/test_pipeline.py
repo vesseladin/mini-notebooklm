@@ -1,0 +1,109 @@
+"""Offline tests: no API key and no network needed. Run: python -m unittest discover -s tests"""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+import llm_client  # noqa: E402
+from app import friendly_error, run_pipeline  # noqa: E402
+from llm_client import LLMCallError  # noqa: E402
+from output_validator import OutputFormatError, parse_and_validate  # noqa: E402
+from retriever import rank_sections, select_context  # noqa: E402
+from source_loader import SourceEmptyError, SourceMissingError, load_source, split_sections  # noqa: E402
+
+SAMPLE = ROOT / "data" / "sample_handbook.md"
+
+
+class LoaderTests(unittest.TestCase):
+    def test_missing_file(self):
+        with self.assertRaises(SourceMissingError):
+            load_source(ROOT / "data" / "nope.md")
+
+    def test_empty_file(self):
+        with self.assertRaises(SourceEmptyError):
+            load_source(ROOT / "data" / "bad_samples" / "empty.txt")
+
+    def test_sections_have_ids_and_titles(self):
+        sections = split_sections(load_source(SAMPLE))
+        self.assertGreaterEqual(len(sections), 8)
+        self.assertEqual(sections[0].id, "S01")
+        self.assertIn("Vacation", [s.title for s in sections])
+
+
+class RetrievalTests(unittest.TestCase):
+    def setUp(self):
+        self.text = load_source(SAMPLE)
+        self.sections = split_sections(self.text)
+
+    def test_vacation_question_ranks_vacation_first(self):
+        top = rank_sections("How many vacation days do I get?", self.sections)[0][0]
+        self.assertEqual(top.title, "Vacation")
+
+    def test_auto_uses_direct_for_small_source(self):
+        sel = select_context("anything", self.sections, self.text)
+        self.assertEqual(sel.method, "direct")
+
+    def test_retrieval_with_no_match_returns_nothing(self):
+        sel = select_context("zebra xylophone", self.sections, self.text, mode="retrieval")
+        self.assertEqual(sel.sections, [])
+
+
+class ValidatorTests(unittest.TestCase):
+    def setUp(self):
+        self.sections = split_sections(load_source(SAMPLE))
+
+    def test_valid_output(self):
+        raw = ('{"answerable": true, "answer": "25 days.", "citations": '
+               '[{"section_id": "S04", "quote": "25 vacation days per calendar year"}], "not_covered": ""}')
+        self.assertTrue(parse_and_validate(raw, self.sections)["answerable"])
+
+    def test_not_json(self):
+        with self.assertRaises(OutputFormatError):
+            parse_and_validate("hello", self.sections)
+
+    def test_invented_quote_is_rejected(self):
+        raw = ('{"answerable": true, "answer": "30 days.", "citations": '
+               '[{"section_id": "S04", "quote": "30 vacation days"}], "not_covered": ""}')
+        with self.assertRaises(OutputFormatError):
+            parse_and_validate(raw, self.sections)
+
+    def test_missing_key(self):
+        with self.assertRaises(OutputFormatError):
+            parse_and_validate('{"answer": "x"}', self.sections)
+
+
+class PipelineTests(unittest.TestCase):
+    def _run(self, question, llm, source=SAMPLE):
+        out = tempfile.mkdtemp()
+        import output_writer
+        original = output_writer.OUTPUT_DIR
+        output_writer.OUTPUT_DIR = Path(out)
+        try:
+            # write_output takes output_dir default at import time, so patch via a wrapper
+            import app
+            app.write_output = lambda q, s, sel, r, output_dir=Path(out): output_writer.write_output(q, s, sel, r, output_dir)
+            return run_pipeline(source, question, llm=llm, log=lambda *_: None)
+        finally:
+            output_writer.OUTPUT_DIR = original
+
+    def test_end_to_end_with_mock(self):
+        result, selection, path = self._run("How many vacation days do I get?", llm_client.call_mock)
+        self.assertTrue(path.exists())
+        self.assertTrue(result["citations"])
+
+    def test_llm_failure_has_friendly_message(self):
+        with self.assertRaises(LLMCallError) as ctx:
+            self._run("question", llm_client.call_mock_failure)
+        self.assertIn("[LLM call failed]", friendly_error(ctx.exception))
+
+    def test_bad_format_has_friendly_message(self):
+        with self.assertRaises(OutputFormatError) as ctx:
+            self._run("question", llm_client.call_mock_bad_format)
+        self.assertIn("[output format mismatch]", friendly_error(ctx.exception))
+
+
+if __name__ == "__main__":
+    unittest.main()

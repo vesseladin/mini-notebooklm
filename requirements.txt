@@ -1,0 +1,5 @@
+openai>=1.40
+# Optional extras (the core app runs without them):
+# gradio>=4.0      # for: python app.py --ui
+# pypdf>=4.0       # only if your source is a text-based PDF
+# python-dotenv    # only if you prefer a local .env file
