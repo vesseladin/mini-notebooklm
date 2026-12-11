@@ -10,3 +10,7 @@ venv/
 
 # Third-party source texts downloaded by hand (link only, never commit)
 data/private/
+
+# Generated answers contain the text of the source that was sent to the model
+output/*
+!output/.gitkeep
