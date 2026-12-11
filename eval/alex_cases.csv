@@ -1,0 +1,21 @@
+# Alex's passenger questions (all 18, from alex_questions.csv). Same format as retrieval_cases.csv.
+# expected = heading numbers of the guide sections that should be retrieved or cited. Run: python eval/run_batch.py --cases eval/alex_cases.csv --out eval/batch_results_alex.md
+id,question,expected,note,answerable
+Q01,What can I keep in my carry-on?,5,Carry-on,
+Q02,What should I keep in my carry-on for check-in?,5|2,Carry-on,
+Q03,I'm about to hand over my suitcase. What should I keep with me?,5|6,Carry-on,
+Q04,What can I keep on me?,5|9,Carry-on,
+Q05,Can I keep anything with me?,5|9,Carry-on,
+Q06,So when can I expect my bags?,7|11,Luggage,
+Q07,How long before I get my luggage in my room?,7|11,Luggage,
+Q08,When can I expect my suitcase to arrive in my room?,7|11,Luggage,
+Q09,What time will my suitcase arrive at my specific cabin?,7|11,Luggage,
+Q10,How will I get my luggage?,7|20,Luggage,
+Q11,"Will my luggage be delivered for me, or do I have to pick it up somewhere?",7,Luggage,
+Q12,Where can I find my bags after departure?,20|7,Luggage; ambiguous: after the cruise (section 20) or after boarding (section 7),
+Q13,I've just boarded the ship. How can I order food and drinks?,12|13,Food and drinks,
+Q14,Where can I get something to eat right now?,12,Food and drinks,
+Q15,How do I pay for food and drinks on board?,15|12|13,Food and drinks,
+Q16,How long before we're served dinner?,12|11|13,Food and drinks,
+Q17,I'm hungry. When can I get food?,12,Food and drinks,
+Q18,I'm thirsty. Where can we find drinks?,12|10,Food and drinks,

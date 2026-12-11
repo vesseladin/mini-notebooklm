@@ -230,6 +230,44 @@ class PipelineTests(unittest.TestCase):
             self._run("question", llm_client.call_mock_bad_format)
         self.assertIn("[output format mismatch]", friendly_error(ctx.exception))
 
+    def test_one_retry_recovers_from_an_invented_quote(self):
+        import json
+        calls = []
+
+        def flaky(messages):
+            calls.append(messages)
+            if len(calls) == 1:
+                return json.dumps({"answerable": True, "answer": "x", "not_covered": "",
+                                   "citations": [{"section_id": "S01", "quote": "words that are not in the source"}]})
+            return llm_client.call_mock(calls[0])
+
+        result, _, path = self._run("How many vacation days do I get?", flaky)
+        self.assertEqual(len(calls), 2)
+        self.assertIn("rejected", calls[1][-1]["content"])
+        self.assertTrue(path.exists())
+
+    def test_two_bad_replies_still_raise_after_exactly_one_retry(self):
+        calls = []
+
+        def always_bad(messages):
+            calls.append(messages)
+            return llm_client.call_mock_bad_format(messages)
+
+        with self.assertRaises(OutputFormatError):
+            self._run("question", always_bad)
+        self.assertEqual(len(calls), 2)
+
+    def test_llm_failure_is_not_retried(self):
+        calls = []
+
+        def down(messages):
+            calls.append(messages)
+            return llm_client.call_mock_failure(messages)
+
+        with self.assertRaises(LLMCallError):
+            self._run("question", down)
+        self.assertEqual(len(calls), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

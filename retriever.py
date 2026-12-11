@@ -31,6 +31,7 @@ SYNONYM_GROUPS = [
     ("drink", "drinking", "beverage", "refreshment"),
     ("alcohol", "wine", "beer", "liquor", "champagne", "spirit"),
     ("cost", "price", "fee", "charge"),
+    ("keep", "pack", "carry"),  # "What can I keep with me?" vs "Pack these items in your carry-on"
 ]
 SYNONYMS = {word: group[0] for group in SYNONYM_GROUPS for word in group}
 
