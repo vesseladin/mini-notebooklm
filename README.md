@@ -91,7 +91,7 @@ We reduced the problem with plural handling, a small synonym list (luggage, suit
 **Next improvement:** embedding-based retrieval, or a hybrid of embeddings and keywords, so that "keycard" finds "LoveByte Card" without a hand-made list.
 
 **Smaller limitations:**
-- Quote checking proves the quote exists in the cited section, not that it supports the claim. The check ignores bold marks and punctuation at the edges of a quote, and accepts a quote that joins parts with an ellipsis only if every part is in the section, in order. We added this after the model's correct quotes for the food question were rejected for formatting.
+- Quote checking proves the quote exists in the cited section, not that it supports the claim. The check ignores bold marks and punctuation at the edges of a quote, and accepts a quote that joins parts with an ellipsis only if every part is in the section, in order. We added this after the model's correct quotes for the food question were rejected for formatting. If a reply still fails the check, the app tells the model what was wrong and asks once more before it reports an error. In our 46 test questions, every answer passed the check after at most one retry.
 - Section splitting depends on headings. A source without headings would need smarter chunking.
 - The cost figure is an estimate, because token counts were not measured.
 
