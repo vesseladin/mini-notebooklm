@@ -1,6 +1,6 @@
 # Mini NotebookLM: one-source question answering
 
-> Status: working prototype. Retrieval, validation, saving and the four error cases are tested offline, and real API runs on the demo questions and a few others gave correct, validated answers. Items marked TODO are still open.
+> Status: working prototype. Retrieval, validation, saving and the four error cases are tested offline, and real API runs on the demo questions and a few others gave correct, validated answers. One item is still open (marked TODO): the review of the fictional guide's facts.
 
 ## Purpose and audience
 Answer questions from one official document, with citations, so newcomers do not have to guess.
@@ -52,9 +52,18 @@ Packages in `requirements.txt`: `openai` and `gradio` (for the UI). Optional: `p
 ```
 python app.py --source data/lovebyte_guest_guide.md --question "What time does the Pool Grill close on boarding day?"
 python app.py --source data/lovebyte_guest_guide.md --question "..." --show-prompt
-python app.py --ui            # optional Gradio interface
+python app.py --ui            # Gradio interface with Captain Pip (live model)
+python app.py --ui --mock     # same interface, offline, prepared examples only
 ```
 Offline check without an API call: add `--mock`.
+
+## The user interface (Captain Pip)
+`python app.py --ui` opens a local page (the address is printed in the terminal, usually http://127.0.0.1:7860). The passenger meets **Captain Pip**, the concierge of the fictional MS LoveByte, types a question, and gets the answer card: a short answer, the supporting quotes with their section ids, a "View source context" panel with the sections that were sent to the model, and the path of the saved file in `output/`. Under the question box are popular-question buttons.
+
+- **Live mode** (`--ui`): every question goes through the same pipeline as the command line, including validation and the one retry. The button **Live demo** asks three prepared questions in a row (up to 6 API calls, because each question may be retried once). A question the guide cannot answer, for example "Is there a singles welcome reception?", gets a "not covered" card instead of an invented answer.
+- **Offline mode** (`--ui --mock`): no API call and no key needed. The buttons show prepared examples, and **Play demo** runs them in a row. The page says "Offline demo", so nobody mistakes it for a live answer.
+- **Stop demo** ends a running demo. Voice (the browser's own speech) and an original jingle are generated in the browser; there are **Mute** and volume controls, and nothing is loaded from the internet. If a browser blocks sound until the first click, click anywhere on the page once.
+- The interface only displays what the pipeline returns. The code is in `ui.py`; the pictures and styles are in `assets/`.
 
 Check which sections retrieval finds for a list of questions (offline, no API call). Add questions to `eval/retrieval_cases.csv`:
 ```
@@ -93,9 +102,9 @@ We reduced the problem with plural handling, a small synonym list (luggage, suit
 **Next improvement:** embedding-based retrieval, or a hybrid of embeddings and keywords, so that "keycard" finds "LoveByte Card" without a hand-made list.
 
 **Smaller limitations:**
-- Quote checking proves the quote exists in the cited section, not that it supports the claim. The check ignores bold marks and punctuation at the edges of a quote, and accepts a quote that joins parts with an ellipsis only if every part is in the section, in order. We added this after the model's correct quotes for the food question were rejected for formatting. If a reply still fails the check, the app tells the model what was wrong and asks once more before it reports an error. In our 46 test questions, every answer passed the check after at most one retry.
+- Quote checking proves the quote exists in the cited section, not that it supports the claim. The check ignores bold marks and punctuation at the edges of a quote, and treats single and double quote marks as the same, accepts a quote that joins parts with an ellipsis only if every part is in the section, in order, and corrects a wrong section id when the quote is word for word in exactly one of the sections sent. We added this after the model's correct quotes for the food question were rejected for formatting. If a reply still fails the check, the app tells the model what was wrong and asks once more before it reports an error. In our 46 test questions, every answer passed the check after at most one retry.
 - Section splitting depends on headings. A source without headings would need smarter chunking.
 - The cost figure is an estimate, because token counts were not measured.
 
 ## Project layout
-`app.py` entry point and CLI, `source_loader.py` load/clean/split, `retriever.py` context selection, `prompt_builder.py` prompt template, `llm_client.py` OpenAI call and mocks, `output_validator.py` format and quote checks, `output_writer.py` saving, `data/` source, `output/` results, `eval/` test questions, `docs/` demo and planning notes.
+`app.py` entry point and CLI, `ui.py` and `assets/` Captain Pip interface, `source_loader.py` load/clean/split, `retriever.py` context selection, `prompt_builder.py` prompt template, `llm_client.py` OpenAI call and mocks, `output_validator.py` format and quote checks, `output_writer.py` saving, `data/` source, `output/` results, `eval/` test questions, `docs/` demo and planning notes.
