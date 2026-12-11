@@ -1,7 +1,7 @@
 """Mini NotebookLM: ask a question about one source and get a cited, source-grounded answer.
 
 Purpose: help newcomers get answers from official documents without guessing.
-Run:  python app.py --question "How many vacation days do I get?"
+Run:  python app.py --question "What time does the Pool Grill close on boarding day?"
 """
 import argparse
 import sys
@@ -16,7 +16,7 @@ from retriever import select_context
 from source_loader import SourceEmptyError, SourceError, SourceMissingError, inspect_source, load_source, split_sections
 
 TITLE = "Mini NotebookLM - one-source question answering"
-DEFAULT_SOURCE = "data/sample_handbook.md"
+DEFAULT_SOURCE = "data/lantern_bay_guest_guide.md"
 
 DEMO_ERRORS = {
     "missing": {"source": "data/does_not_exist.md"},
@@ -26,7 +26,7 @@ DEMO_ERRORS = {
 }
 
 
-def run_pipeline(source_path, question, mode="auto", k=4, audience=DEFAULT_AUDIENCE,
+def run_pipeline(source_path, question, mode="auto", k=5, audience=DEFAULT_AUDIENCE,
                  artifact=DEFAULT_ARTIFACT, llm=None, show_prompt=False, log=print):
     """Load -> inspect -> select context -> prompt -> LLM -> validate -> save. Raises typed errors."""
     text = load_source(source_path)
@@ -99,7 +99,7 @@ def main():
     parser.add_argument("--source", default=DEFAULT_SOURCE)
     parser.add_argument("--question")
     parser.add_argument("--mode", choices=["auto", "direct", "retrieval"], default="auto")
-    parser.add_argument("--k", type=int, default=4, help="sections to keep in retrieval mode")
+    parser.add_argument("--k", type=int, default=5, help="sections to keep in retrieval mode")
     parser.add_argument("--show-prompt", action="store_true")
     parser.add_argument("--mock", action="store_true", help="use the offline mock LLM (no API call)")
     parser.add_argument("--demo-error", choices=list(DEMO_ERRORS), help="trigger one failure case on purpose")

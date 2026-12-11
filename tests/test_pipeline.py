@@ -33,6 +33,39 @@ class LoaderTests(unittest.TestCase):
         self.assertIn("Vacation", [s.title for s in sections])
 
 
+FAKE_PAGE = """<html><head><title>Fake FAQ</title><script>var x = 1;</script></head><body>
+<header><a>Menu item</a></header>
+<div><ul><li>English</li><li>German</li></ul><p>Chat 000-000</p></div>
+<h1>How does boarding work?</h1>
+<p>Boarding follows a simple flow at the terminal, and your time is on the pass.</p>
+<p><b>At the terminal</b></p>
+<ul><li><p>Show your passport and boarding pass at the desk.</p></li></ul>
+<p><b>Luggage</b></p>
+<ul><li><p>Bags arrive in the cabin later in the afternoon.<br>Keep valuables with you.</p></li></ul>
+<footer><a>Terms</a> Careers</footer></body></html>"""
+
+
+class HtmlLoaderTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        path = Path(self.tmp.name) / "page.html"
+        path.write_text(FAKE_PAGE, encoding="utf-8")
+        self.text = load_source(path)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_page_chrome_is_removed(self):
+        for junk in ["Menu item", "English", "Chat 000-000", "Careers", "var x"]:
+            self.assertNotIn(junk, self.text)
+
+    def test_headings_become_section_titles(self):
+        sections = split_sections(self.text)
+        self.assertEqual([s.title for s in sections],
+                         ["How does boarding work?", "At the terminal", "Luggage"])
+        self.assertIn("later in the afternoon", sections[2].text)
+
+
 class RetrievalTests(unittest.TestCase):
     def setUp(self):
         self.text = load_source(SAMPLE)
@@ -46,9 +79,51 @@ class RetrievalTests(unittest.TestCase):
         sel = select_context("anything", self.sections, self.text)
         self.assertEqual(sel.method, "direct")
 
+    def test_synonyms_and_plurals_match(self):
+        from retriever import tokenize
+        self.assertEqual(tokenize("suitcases"), tokenize("luggage"))
+        self.assertEqual(tokenize("bags"), tokenize("Baggage"))
+        self.assertEqual(tokenize("class"), ["class"])
+
+    def test_suitcase_question_finds_luggage_delivery_section(self):
+        guide = ROOT / "data" / "lantern_bay_guest_guide.md"
+        text = load_source(guide)
+        sections = split_sections(text)
+        question = "I've checked my suitcase at the terminal. Will it be in my cabin at 1pm?"
+        top = [s.title for s, _ in rank_sections(question, sections)[:4]]
+        self.assertIn("7. When your luggage reaches the cabin", top)
+
     def test_retrieval_with_no_match_returns_nothing(self):
         sel = select_context("zebra xylophone", self.sections, self.text, mode="retrieval")
         self.assertEqual(sel.sections, [])
+
+
+class RetrievalCheckScriptTests(unittest.TestCase):
+    def setUp(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("check_retrieval", ROOT / "eval" / "check_retrieval.py")
+        self.mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.mod)
+        self.sections = split_sections(load_source(ROOT / "data" / "lantern_bay_guest_guide.md"))
+
+    def test_statuses(self):
+        cases = [
+            {"id": "a", "question": "Can I bring beer on board?", "expected": ["10"], "note": ""},
+            {"id": "b", "question": "Can I bring beer on board?", "expected": ["10", "S99"], "note": ""},
+            {"id": "c", "question": "zebra xylophone", "expected": ["10"], "note": ""},
+            {"id": "d", "question": "Can I smoke on the balcony?", "expected": [], "note": ""},
+        ]
+        statuses = [r["status"] for r in self.mod.evaluate(cases, self.sections, k=5)]
+        self.assertEqual(statuses, ["PASS", "PART", "MISS", "INFO"])
+
+    def test_case_file_loads_and_runs(self):
+        cases = self.mod.load_cases(ROOT / "eval" / "retrieval_cases.csv")
+        self.assertGreaterEqual(len(cases), 5)
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = self.mod.main(["--strict"])
+        self.assertEqual(code, 0)
 
 
 class ValidatorTests(unittest.TestCase):
