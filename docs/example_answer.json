@@ -1,0 +1,19 @@
+{
+  "question": "I've checked my suitcase at the terminal. Will it be in my cabin at 1pm?",
+  "source": "lovebyte_guest_guide.md",
+  "result": {
+    "answerable": true,
+    "answer": "No, your suitcase will not be in your cabin at 1 p.m. It will be delivered between 3:00 p.m. and 6:30 p.m.",
+    "citations": [
+      {
+        "section_id": "S08",
+        "quote": "Crew then deliver the bags to cabin doors in deck order."
+      },
+      {
+        "section_id": "S08",
+        "quote": "Most guests receive their bags between 3:00 p.m. and 6:30 p.m."
+      }
+    ],
+    "not_covered": ""
+  }
+}

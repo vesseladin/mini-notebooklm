@@ -68,7 +68,9 @@ python eval/run_batch.py
 The check column is only a hint, so read the answers yourself. A case can set `answerable` to `no` in the CSV when the guide cannot answer it.
 
 ## Output
-Saved to `output/answer_<timestamp>.md` (readable) and `.json` (structured). Each file lists the source name, the question, the context method, the answer, the evidence quotes and the sections sent to the LLM.
+Saved to `output/answer_<timestamp>.md` (readable) and `.json` (structured). Each file lists the source name, the question, the context method, the answer, the evidence quotes and the sections sent to the LLM. The `output/` folder is not in the repository, so one real answer is kept as an example: [docs/example_answer.md](docs/example_answer.md) and [docs/example_answer.json](docs/example_answer.json).
+
+Test questions with the expected sections and the real-run results (43 of 46 passed, the 3 misses explained) are in [eval/test_questions.md](eval/test_questions.md).
 
 ## Error handling (each shows a clear message)
 | Case | Try it |
