@@ -1,0 +1,19 @@
+id,scenario,question
+Q01,Carry-on,What can I keep in my carry-on?
+Q02,Carry-on,What should I keep in my carry-on for check-in?
+Q03,Carry-on,I’m about to hand over my suitcase. What should I keep with me?
+Q04,Carry-on,What can I keep on me?
+Q05,Carry-on,Can I keep anything with me?
+Q06,Luggage,So when can I expect my bags?
+Q07,Luggage,How long before I get my luggage in my room?
+Q08,Luggage,When can I expect my suitcase to arrive in my room?
+Q09,Luggage,What time will my suitcase arrive at my specific cabin?
+Q10,Luggage,How will I get my luggage?
+Q11,Luggage,"Will my luggage be delivered for me, or do I have to pick it up somewhere?"
+Q12,Luggage,Where can I find my bags after departure?
+Q13,Food and drinks,I’ve just boarded the ship. How can I order food and drinks?
+Q14,Food and drinks,Where can I get something to eat right now?
+Q15,Food and drinks,How do I pay for food and drinks on board?
+Q16,Food and drinks,How long before we’re served dinner?
+Q17,Food and drinks,I’m hungry. When can I get food?
+Q18,Food and drinks,I’m thirsty. Where can we find drinks?

@@ -91,18 +91,8 @@ def friendly_error(exc: Exception) -> str:
 
 
 def launch_ui(args):
-    import gradio as gr  # optional dependency
-
-    def ask(question):
-        try:
-            result, selection, path = run_pipeline(args.source, question, args.mode, args.k, llm=_pick_llm(args), log=lambda *_: None)
-        except Exception as exc:  # show friendly message in the UI
-            return friendly_error(exc), ""
-        text = result["answer"] if result["answerable"] else "The source does not contain enough information. " + result["not_covered"]
-        evidence = "\n".join(f"{c['section_id']}: \"{c['quote']}\"" for c in result["citations"])
-        return text, evidence
-
-    gr.Interface(ask, gr.Textbox(label="Question"), [gr.Textbox(label="Answer"), gr.Textbox(label="Evidence")], title=TITLE).launch()
+    from ui import launch
+    launch(args, run_pipeline, _pick_llm(args), friendly_error)
 
 
 def _pick_llm(args):
